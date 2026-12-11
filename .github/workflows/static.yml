@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          cp -R assets images _site/
+          cp -R assets images writing _site/
           for file in robots.txt sitemap.xml; do
             if [ -f "$file" ]; then cp "$file" _site/; fi
           done
