@@ -3,32 +3,81 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101419"><meta name="description" content="How Zhiwei Xiao went from three years in architectural design to building AI-Bridge and taking it to a software job interview.">
-<title>From Rhino to AI | Zhiwei Xiao</title><link rel="canonical" href="https://xiaozhiwei.top/writing/ai-bridge/en/">
+<title>From Architecture to AI Agents | Zhiwei Xiao</title><link rel="canonical" href="https://xiaozhiwei.top/writing/ai-bridge/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://xiaozhiwei.top/writing/ai-bridge/">
 <link rel="alternate" hreflang="en" href="https://xiaozhiwei.top/writing/ai-bridge/en/">
 <link rel="alternate" hreflang="x-default" href="https://xiaozhiwei.top/writing/ai-bridge/">
 <link rel="icon" href="../../../assets/favicon.svg"><link rel="stylesheet" href="../../../assets/career-story.css">
 <meta property="og:type" content="article"><meta property="og:locale" content="en_US">
-<meta property="og:title" content="I Got Into Software Because I Was Tired of Copying and Pasting"><meta property="og:description" content="How Zhiwei Xiao went from three years in architectural design to building AI-Bridge and taking it to a software job interview.">
+<meta property="og:title" content="After Three Years in Architecture, How I Built My Way Into AI Agents"><meta property="og:description" content="How Zhiwei Xiao went from three years in architectural design to building AI-Bridge and taking it to a software job interview.">
 <meta property="og:url" content="https://xiaozhiwei.top/writing/ai-bridge/en/"><meta property="og:image" content="https://xiaozhiwei.top/images/career-ai-bridge.webp">
 <meta property="og:image:alt" content="Contour lines on dark terrain merge into a blue three-dimensional mesh">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I Got Into Software Because I Was Tired of Copying and Pasting","description":"How Zhiwei Xiao went from three years in architectural design to building AI-Bridge and taking it to a software job interview.","inLanguage":"en","url":"https://xiaozhiwei.top/writing/ai-bridge/en/","mainEntityOfPage":"https://xiaozhiwei.top/writing/ai-bridge/en/","image":["https://xiaozhiwei.top/images/career-ai-bridge.webp"],"datePublished":"2026-12-11","author":{"@type":"Person","name":"Zhiwei Xiao","alternateName":"肖志伟","url":"https://xiaozhiwei.top/"}}</script>
-<meta name="dateUpdate" content="2026-12-11">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"After Three Years in Architecture, How I Built My Way Into AI Agents","description":"How Zhiwei Xiao went from three years in architectural design to building AI-Bridge and taking it to a software job interview.","inLanguage":"en","url":"https://xiaozhiwei.top/writing/ai-bridge/en/","mainEntityOfPage":"https://xiaozhiwei.top/writing/ai-bridge/en/","image":["https://xiaozhiwei.top/images/career-ai-bridge.webp"],"datePublished":"2026-12-11","dateModified":"2026-12-16","author":{"@type":"Person","name":"Zhiwei Xiao","alternateName":"肖志伟","url":"https://xiaozhiwei.top/"}}</script>
+<meta name="dateUpdate" content="2026-12-16">
 </head>
 <body class="career-page">
 <header class="career-mast"><a href="../../../">← Back to home</a><a class="career-language" href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a></header>
 <main><article>
 <header class="career-heading"><p class="career-kicker">ARCHITECTURE / AI CODING</p>
-<h1>I Got Into Software Because I Was Tired of Copying and Pasting</h1>
+<h1>After Three Years in Architecture, How I Built My Way Into AI Agents</h1>
 <p class="career-meta"><a href="../../../#about">Zhiwei Xiao</a> · <time datetime="2026-12-11">December 11, 2026</time></p></header>
 <figure class="career-cover"><img src="../../../images/career-ai-bridge.webp" alt="Contour lines on dark terrain merge into a blue 3D mesh with simple building forms" width="1400" height="933" fetchpriority="high"></figure>
 <div class="career-prose">
-<p>At my software job interview, I was upfront: I'd spent three years at an architectural design firm, I'd never worked in software, and I knew a little Python. What I could show them was AI-Bridge, a tool I'd spent over six months building after work.</p>
-<p>It started as a Rhino plug-in. I was building terrain and generating models in batches. I'd ask an AI in my browser to write a Python script, then paste it into Rhino and run it. Every change meant another round of copying and pasting. Once it ran, I'd switch back to the browser. I could tell whether the model was right. What bothered me was having to shuttle the code back and forth myself.</p>
-<p>First I made it possible for Rhino to pick up the scripts directly from the browser. The AI couldn't see what happened when a script ran, so I sent the result back into the chat. Then the chats got long enough that the browser started dropping earlier messages. I added conversation snapshots so the AI could look back when it needed to. Eventually I was using the tool to work on the tool itself.</p>
-<p>I still had my day job. I worked on AI-Bridge at night. By the time I brought it to that interview, I had more to say than “I know how to use AI.” I could walk them through how a shortcut for copying and pasting turned into a way for an AI in the browser to call tools.</p>
-<p>I joined Jiusheng Technology, where I now work on <a href="https://jscode.bjjsxc.com.cn/">Jiusheng Code</a>. What stood out to the people who interviewed me was also my eye for design and the way I thought through technical problems. Looking back, the project that got me into software started with a very ordinary annoyance at the design firm.</p>
+<p>Hi, I’m the Cat Under the Streetlamp.</p>
+<p>After graduating in architecture, I spent three years drawing plans at a design institute. When I interviewed for a software job, I didn’t dress up my résumé. I asked them a straight question:</p>
+<p>“Would you hire someone with no industry experience who takes initiative and learns quickly?”</p>
+<p>Of course, saying it wasn’t enough. I brought something to show them: a piece of software called <a href="https://github.com/ZhiweiXiao98/AI-Bridge">AI-Bridge</a>.</p>
+<p>I’d drawn plans by day and tinkered with AI at home by night for more than six months, building it bit by bit.</p>
+<p>It was what took me from architecture into software.</p>
+<h2>01 It started because I was tired of copying and pasting</h2>
+<p>I was doing architectural modeling in Rhino. For things like generating terrain or creating building masses in batches, the usual route was to build the parametric logic in Grasshopper. Getting all the nodes to work together took time.</p>
+<p>I tried a shortcut: ask the AI in my browser to write Python, copy the script into Rhino, and run it.</p>
+<p>Honestly, it drove me up the wall at first.</p>
+<p>Once, I needed to build a model from an elevation drawing. The AI could never tell whether it was looking at seven columns or eight. I’d finally get it to fix that, run the code, and watch something next to it break. Fix one thing, break another.</p>
+<p>But on a different kind of job, AI was astonishingly fast.</p>
+<p>I was working on a planning project for a European port city and had to model its buildings, streets, and rivers. The site was enormous, with big changes in elevation.</p>
+<p>The hard part was getting the buildings to sit properly on the terrain. None of them should float or disappear into the ground. With AI writing scripts to place them on the terrain and generate masses and roofs in batches, the whole city model came together quickly.</p>
+<p>Then came a new kind of drudgery: finish talking in the browser, copy the code, switch to Rhino and run it, look at the result, switch back to the browser. I felt like a human clipboard.</p>
+<p>I’d originally wanted to build AI modeling software. The first thing I actually built was a small plug-in that let Rhino read scripts straight from the browser and run them to generate the model.</p>
+<p>When it worked, I didn’t care how many more houses it had generated. I just felt relieved: finally, no more copying and pasting between two windows.</p>
+<h2>02 The plug-in worked. I wanted to see what else that layer could do.</h2>
+<p>Once I had a handy tool, I could have left it there. But something unexpected happened.</p>
+<p>Looking at the layer in between, I thought: if it can read and run scripts automatically, why should it only be for modeling?</p>
+<p>Could I use the same setup to let AI do other tasks, even work on the tool itself?</p>
+<p>That’s where AI-Bridge began.</p>
+<p>I got hooked over the next six months. I’ve always loved games like Minecraft and Dyson Sphere Program. Building something from scratch and watching an automation finally work is immensely satisfying to me. AI coding felt exactly like that, only more addictive. There was always something new to try.</p>
+<p>Pretty soon I hit the first wall: running scripts automatically wasn’t enough.</p>
+<p>Once the script ran on my machine, the AI in the browser was effectively blind. It had no idea whether the code worked or crashed.</p>
+<p>So I did something that turned out to be central: I sent the execution result back into the conversation exactly as it was.</p>
+<p>If it worked, the AI could move on. If it crashed, it could read the error and fix it. Once I closed that loop between execution, feedback, and revision, everything ran more smoothly than I’d expected.</p>
+<p>Then I hit another wall. As the conversation grew, the web app started dropping the earlier messages, and the AI would lose track of what we’d discussed.</p>
+<p>So I gave it a way to look back. I built conversation snapshots the AI could revisit when it needed to. Eventually the browser AI could call tools, and I could connect my own API.</p>
+<p>I was still at the design institute by day and buried in AI-Bridge after work. I also watched Andrew Ng’s course all the way through.</p>
+<p>By the time I started looking for a software job, I’d spent more than six months on the little tool I built to save myself a few rounds of copying and pasting.</p>
+<h2>03 I didn’t pretend to be a computer science graduate</h2>
+<p>The architecture industry was visibly slowing down, and I couldn’t wait to get home and build software each night. I decided to leave the design institute and interview for software jobs.</p>
+<p>I didn’t pass those six months off as professional experience or pretend I had formal training as a programmer. I told them I didn’t know much Python, but I really had built AI-Bridge.</p>
+<p>I could explain why it had grown from a Rhino plug-in into AI-Bridge and why it wasn’t enough to run the script unless the AI could see the result.</p>
+<p>I also wanted them to see how much I like tinkering and how wide-ranging my interests are. I draw, model, and play with 3D printing. When AI image generation took off, I tried workflows with Stable Diffusion and ComfyUI. I put both my eye for design and my engineering way of thinking on the table.</p>
+<p>I later learned that this combination was just what they needed. They liked my design sense and technical thinking, and they were looking for someone who understood AI coding agents and could also build digital twin scenes.</p>
+<p>That’s how I joined Jiusheng Technology, where I now build the desktop app <a href="https://jscode.bjjsxc.com.cn/">Jiusheng Code</a>.</p>
+<h2>04 From architectural drawings to 93.5 billion tokens in 30 days</h2>
+<p>I recently checked the dashboard for my AI usage across devices over the preceding 30 days. Even I was surprised:</p>
+<ul>
+<li>Total over 30 days: 93.51 billion tokens</li>
+<li>API-equivalent cost: CNY 129,467</li>
+<li>30 active days, with 91 days and 13 hours of cumulative activity across parallel tasks</li>
+</ul>
+<figure style="margin: 1.5em 0"><a href="https://pica.zhimg.com/v2-6623719f68aac67e74160ed49b6aa7b2_1440w.jpg"><img src="https://pica.zhimg.com/v2-6623719f68aac67e74160ed49b6aa7b2_1440w.jpg" alt="AI usage dashboard from the original article (API-equivalent estimate, not a bill)" width="1440" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="display:block;width:100%;height:auto"></a><figcaption>AI usage dashboard from the original article (API-equivalent estimate, not a bill)</figcaption></figure>
+<p>Looking at those numbers took me right back to modeling an elevation in Rhino, arguing with an AI about whether there were seven or eight columns, and copying and pasting between two windows.</p>
+<p>Who would have guessed that the architecture graduate who took a chance on that interview would end up using nearly 100 billion tokens a month and spending every day building software for developers?</p>
+<p>I’m not sharing this as a “switch careers from scratch” pep talk. I just think the rules really are changing, quietly.</p>
+<p>Moving between fields used to feel like climbing a wall. AI has put a ladder against it. But a ladder only gets you so far. What pushes you to climb is getting fed up with a small problem and wanting to fix it yourself.</p>
+<p>Looking back, the software that brought me into this field started with a small annoyance at my architecture job.</p>
+<p>If there’s a little problem that’s driving you mad right now, try opening an AI tool and building the fix instead of just complaining about it.</p>
+<p>Who knows where it might take you?</p>
+<p>I moved from architecture into software. I care about the experience and the details, and now I build the desktop app Jiusheng Code at Jiusheng Technology. This was the first article on my Zhihu account, where I’ll keep sharing how people like me use AI to build software.</p>
 </div>
 <footer class="career-links" aria-label="Related links"><a href="https://jscode.bjjsxc.com.cn/">Jiusheng Code ↗</a><a href="https://github.com/ZhiweiXiao98/AI-Bridge">AI-Bridge source code ↗</a><a href="https://zhuanlan.zhihu.com/p/2114715130458132583">The story on Zhihu (Chinese) ↗</a><a href="../../../#work">Back to portfolio ←</a></footer>
 </article></main></body></html>
