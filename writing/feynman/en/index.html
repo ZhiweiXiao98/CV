@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101419"><meta name="description" content="How a non-CS builder reviews AI-written code by iterating through four real walls to build a 70-line Feynman skill, inspired by Matt Pocock.">
+<title>A Feynman Skill for Reviewing AI Code | Zhiwei Xiao</title><link rel="canonical" href="https://xiaozhiwei.top/writing/feynman/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://xiaozhiwei.top/writing/feynman/">
+<link rel="alternate" hreflang="en" href="https://xiaozhiwei.top/writing/feynman/en/">
+<link rel="alternate" hreflang="x-default" href="https://xiaozhiwei.top/writing/feynman/">
+<link rel="icon" href="../../../assets/favicon.svg"><link rel="stylesheet" href="../../../assets/career-story.css">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="When I Can’t Read Most of the AI’s Code, I Built Myself a Feynman Skill"><meta property="og:description" content="Three design walls in ninety minutes, one real bug review that caught a bad AI suggestion, and the fourth wall I still haven’t solved.">
+<meta property="og:url" content="https://xiaozhiwei.top/writing/feynman/en/"><meta property="og:image" content="https://xiaozhiwei.top/images/writing-feynman.webp">
+<meta property="og:image:alt" content="A dark architectural block opened cleanly by a light-blue section cut revealing calm white interior volumes">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"When I Can’t Read Most of the AI’s Code, I Built Myself a Feynman Skill","description":"How a non-CS builder reviews AI-written code by iterating through four real walls to build a 70-line Feynman skill, inspired by Matt Pocock.","inLanguage":"en","url":"https://xiaozhiwei.top/writing/feynman/en/","mainEntityOfPage":"https://xiaozhiwei.top/writing/feynman/en/","image":["https://xiaozhiwei.top/images/writing-feynman.webp"],"datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Person","name":"Zhiwei Xiao","alternateName":"肖志伟","url":"https://xiaozhiwei.top/"}}</script>
+<meta name="dateUpdate" content="2026-12-18">
+</head>
+<body class="career-page">
+<header class="career-mast"><a href="../../../">← Back to home</a><a class="career-language" href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a></header>
+<main><article>
+<header class="career-heading"><p class="career-kicker">AI CODING / WORKFLOW NOTES</p>
+<h1>When I Can’t Read Most of the AI’s Code, I Built Myself a Feynman Skill</h1>
+<p class="career-meta"><a href="../../../#about">Zhiwei Xiao</a> · <time datetime="2026-12-18">December 18, 2026</time></p></header>
+<figure class="career-cover"><img src="../../../images/writing-feynman.webp" alt="A dark architectural block opened cleanly by a light-blue section cut revealing calm white interior volumes" width="1400" height="933" fetchpriority="high"></figure>
+<div class="career-prose">
+<p>In my <a href="../../ai-bridge/en/">last note</a> about moving from architectural design into AI agents, there was one practical question I never really unpacked:</p>
+<p><strong>If you don’t come from a computer science background, AI writes almost all the code, and the codebase keeps growing—how do you actually feel safe clicking merge?</strong></p>
+<p>Honestly, I still don’t pretend I’ve completely solved it.</p>
+<p>This week, though, a very specific annoyance pushed me to fix part of it.</p>
+<p>I was changing how resumed conversations inherit older configuration state. When the AI finished drafting the plan, it handed me a wall of class names, function signatures, and status enums, ending with a line about “keeping <code>fail-closed</code> interception on interrupted runs.”</p>
+<p>I stared at the screen for a few seconds. I recognized the individual words, yet I had no real feel for what was changing—or what might quietly break.</p>
+<p>Out of frustration, I replied with one sentence:</p>
+<blockquote><p>“Drop the parts that assume I’ll read the code or already know the jargon. Explain it like you’re talking to an outsider.”</p></blockquote>
+<p>When it explained the exact same plan a second time, everything clicked immediately.</p>
+<p>That sparked a thought. I’d seen Matt Pocock talk about Feynman-style explanations and turning recurring workflows into reusable agent skills. <strong>If that one sentence worked so well, why not turn it into a project skill so the AI speaks plain language every time it walks me through a change?</strong></p>
+<h2>01 I hit three walls in the first ninety minutes</h2>
+<p>At first it sounded trivial—just write a short prompt telling the AI to speak plainly, right?</p>
+<p>As soon as I tried putting it into the repo, I ran straight into three walls in a single sitting.</p>
+<p><strong>Wall 1: I almost broke how agents talk to each other.</strong></p>
+<p>The first draft the AI wrote was named <code>feynman-proposal</code> and enforced a strict “zero code leakage” rule—no code symbols, no file paths, ever.</p>
+<p>That immediately felt wrong.</p>
+<p>Inside a real project, AI isn’t only talking to me. A coordinator agent delegates work to subagents, threads pass handoff messages to each other, scheduled jobs wake up at night, and agents write technical logs for other agents to read.</p>
+<p>If “tell an everyday story” became a global rule, agent-to-agent handoffs would turn into bedtime stories and fall apart.</p>
+<p>And banning every file path was too blunt anyway. When the AI generates a report, screenshot, or skill file that I actually want to open, stripping the path hurts me instead of helping me.</p>
+<p>So I shortened the name to <code>feynman</code> (less chance of misfiring) and loosened the rule: <strong>never hide behind source symbols to explain a decision, but keep clickable links to real deliverables the user actually needs to inspect.</strong></p>
+<p><strong>Wall 2: A blacklist can never be complete.</strong></p>
+<p>To prevent accidental triggers, the AI stuffed the skill’s trigger description with a long blacklist: don’t use for subagents, don’t use for cross-thread mail, don’t use for cron tasks, don’t use for agent logs, and so on.</p>
+<p>I stopped it right there.</p>
+<p>A skill description should stay razor-short—its only job is telling the agent <strong>when</strong> to activate, not teaching the whole workflow at the front door. Non-target situations are infinite; list ten today and an eleventh shows up tomorrow. <strong>You can never enumerate a blacklist.</strong></p>
+<p>We deleted the entire blacklist and replaced it with a one-sentence <strong>whitelist</strong>:</p>
+<blockquote><p><strong>“Use only when explaining a proposal, trade-off, or conclusion directly to a human user.”</strong></p></blockquote>
+<p>Both conditions have to hold: the audience is a human, and the goal is a plain-language explanation. If I explicitly ask for an endpoint or field name, the agent still gives it to me without silently stripping it out. That single cut made the whole skill click into place.</p>
+<p><strong>Wall 3: Hiding every technical term feels like being talked down to.</strong></p>
+<p>On the next pass, the AI swung to the opposite extreme and scrubbed out every technical phrase in sight.</p>
+<p>Reading the rewrite examples felt weirdly patronizing. Self-explanatory phrases like “context handoff” were already clear to me; what tripped me up were opaque terms like <code>fail-closed</code>.</p>
+<p>More importantly, <strong>not having a CS degree doesn’t mean I don’t want to learn—I just don’t want to get hit in the face with a wall of jargon up front.</strong></p>
+<p>I told the AI I actually wanted useful terminology kept in, so I could understand the decision today and pick up real engineering vocabulary over time.</p>
+<p>That gave me my favorite rule in the whole skill—<strong>split terms into two buckets</strong>:</p>
+<ul>
+<li>Internal code symbols (class names, function names, line numbers, raw field keys): drop them unless I explicitly ask.</li>
+<li>Reusable industry terms (like <code>fail-closed</code>, idempotency, or config snapshots): <strong>plain-language scene first, proper term right after</strong>.</li>
+</ul>
+<p>Funny enough, automated review caught one last slip before merge: one example lumped <code>fail-closed</code> (stop and ask when the outcome is uncertain) together with <strong>idempotency</strong> (retrying the same network request still creates only one order and charges once). Teaching an outsider the wrong term is worse than not teaching at all, so we split them into two clean examples.</p>
+<h2>02 The real test: once the black box opens a crack, you can catch real mistakes</h2>
+<p>A couple of days later, the skill got its first real workout on a subagent concurrency and rate-limit recovery fix.</p>
+<p>After running the tests, the AI sent its default technical summary (translated verbatim from the sanitized chat log):</p>
+<blockquote><p>Fix pushed to Draft MR targeting develop.<br>P0-1 Transient 429: auto backoff, honor Retry-After, preserve progress, active cancellation.<br>P0-2 Cascading cancel: isolate independent subtasks, add cancel reasons and reschedule hints.<br>P0-3 Concurrency scheduling: verify resources and slots before launch, release permit during backoff, re-acquire on recovery.<br>P1-1 History retention: fix no-arg query filtered by bogus ID, add recent history, duration, and sanitized diagnostics.<br>Payload assessment written to MR. Tool count varies by permission and config; 256k is output ceiling. Suggest lazy tool loading for light tasks and sizing budget from observed output; cap not lowered here.</p></blockquote>
+<p>Reading that, I could tell it had fixed plenty of things—and had almost zero intuition for what might go wrong.</p>
+<p>I typed one line: <strong>“Explain this with the Feynman skill.”</strong></p>
+<p>The next reply came back like this:</p>
+<blockquote><p>Think of the main agent as a project manager, the subagents as team members, and the model provider as a shared external line everyone uses. This fix gives that project manager a way to handle sudden hiccups while juggling multiple workers.</p>
+<p>The provider tells worker C there are too many requests—please try later. That’s an HTTP 429. Before this fix, one worker hitting a busy tone could stall the entire team.</p>
+<p>Now that worker keeps what it already finished, waits, and retries automatically—roughly 1s → 2s → 4s → 8s → 16s on repeated failures, which is called exponential backoff. While waiting, it hands its active slot to another teammate, which is called fault isolation.</p>
+<p>Imagine asking the front desk, “Show me everyone’s work log today,” and the receptionist invents a random employee ID like 8888 and searches only for worker 8888. Nobody is named 8888, so you get an empty list back.</p>
+<p>When reliable progress is saved—working folder, conversation context, completed output—so work can resume from the same spot, that saved state is called a checkpoint.</p></blockquote>
+<figure><a href="../../../images/feynman-compare.webp"><img src="../../../images/feynman-compare.webp" alt="Side-by-side comparison of the real sanitized Chinese chat log: raw technical summary on the left, Feynman skill explanation on the right" width="2000" height="1232" loading="lazy" decoding="async"></a><figcaption>The actual before-and-after exchange from that bug fix (original Chinese log; click to view full size)</figcaption></figure>
+<p>Everything suddenly snapped into focus.</p>
+<p>I love the cadence of how it introduces terms: busy phone line and waiting 1s → 2s → 4s → 8s first, then <code>HTTP 429</code> and <strong>exponential backoff</strong>; giving up your seat while waiting, then <strong>fault isolation</strong>; and the receptionist inventing ID <code>8888</code> made me laugh out loud because the empty-list bug became instantly obvious.</p>
+<p><strong>Even better, once the black box was laid out in plain words, I spotted something off.</strong></p>
+<p>Buried in the final paragraph of the explanation, the AI casually suggested lowering a <code>256k</code> output ceiling as a future optimization.</p>
+<p>Back when it was buried inside dense technical shorthand, I probably would have skimmed right past it and nodded along.</p>
+<p>In plain language, I stopped it immediately: leave the model’s native limit alone; if we want less waste, strip repeated prompts and redundant tool definitions instead. The AI dropped that suggestion and switched to cleaning up redundant overhead.</p>
+<p>Something similar happened a few days earlier on a thread wake-up and message-bubble UI tweak. The AI’s proposal quietly dragged in a chunk of core context-pipeline refactoring—one glance showed scope creep, so I pulled it back to UI-only. It also wanted to draw a bright accent border around helper bubbles; I told it to tone them down instead so they wouldn’t fight the main conversation for attention.</p>
+<p>After those two rounds, I finally felt grounded. <strong>Building with AI without a CS degree doesn’t mean pretending you read every line of code.</strong> Once the underlying changes are translated into plain language, using common sense to guard <strong>direction, scope boundaries, and product feel</strong> is far more reliable than staring blankly at source files.</p>
+<h2>03 It’s still far from great: the fourth wall</h2>
+<p>To be completely honest, this Feynman skill is still pretty rough—and it didn’t take long to hit <strong>Wall 4</strong>.</p>
+<p><strong>It doesn’t evolve.</strong></p>
+<p>The more I use it, the more obvious this gets. After one or two explanations, I already know what <code>HTTP 429</code>, exponential backoff, <code>fail-closed</code>, and checkpoints mean.</p>
+<p>Because the skill file is static, the AI has no idea <strong>which terms I’ve already learned and which ones are still unfamiliar</strong>. So every time a similar issue comes up, it tends to start from square one with the same beginner analogy. Helpful on day one, a little repetitive by week two.</p>
+<p>Ideally, a Feynman skill should grow with the person using it—use terms you already know directly, and slow down only when a genuinely new concept appears. How to track that personal vocabulary cleanly without turning into messy state is something I still haven’t figured out.</p>
+<h2>04 Seventy lines, open-sourced as a work in progress</h2>
+<p>The whole skill is only about seventy lines. Nothing fancy—just a scrappy setup adapted from Matt Pocock’s ideas and shaped by a few real frustrations of my own.</p>
+<p>I’ve cleaned it up and put it on GitHub at <a href="https://github.com/ZhiweiXiao98/skills">ZhiweiXiao98/skills</a> (<a href="https://github.com/ZhiweiXiao98/skills/blob/main/skills/feynman/SKILL.md">skills/feynman/SKILL.md</a>). Feel free to read it, fork it, or bend it to your own workflow.</p>
+<p>Moving from architectural drawings into software, I used to think not reading code meant either cramming textbooks or flying blind. Having a simple way to crack the black box open and see what’s actually changing feels a lot more honest than pretending I understand every line.</p>
+<p>As for how to make the skill remember which concepts you’ve already learned and evolve alongside you—I’m still experimenting. If you have a favorite way of reviewing AI-written code or ideas for evolving skills, I’d love to hear them on <a href="https://github.com/ZhiweiXiao98/skills">GitHub</a> or <a href="https://x.com/zhiweixiao8">X</a>.</p>
+</div>
+<footer class="career-links" aria-label="Related links"><a href="https://github.com/ZhiweiXiao98/skills">Feynman skill on GitHub ↗</a><a href="https://www.zhihu.com/question/2063023032499704220/answer/2116941494619739830">Short version on Zhihu (Chinese) ↗</a><a href="../../ai-bridge/en/">Previous: From Architecture to AI Agents ←</a><a href="../../../#work">Back to portfolio ←</a></footer>
+</article></main></body></html>

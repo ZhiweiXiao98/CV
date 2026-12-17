@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101419"><meta name="description" content="非科班靠 AI 做软件，看不懂大部分代码怎么把关？记录我照着 Matt Pocock 的思路，连撞三堵墙磨出一个 70 多行的费曼技能，并开源到 GitHub 的全过程。">
+<title>看不懂 AI 写的代码，我给自己配了个费曼技能｜肖志伟</title><link rel="canonical" href="https://xiaozhiwei.top/writing/feynman/">
+<link rel="alternate" hreflang="zh-CN" href="https://xiaozhiwei.top/writing/feynman/">
+<link rel="alternate" hreflang="en" href="https://xiaozhiwei.top/writing/feynman/en/">
+<link rel="alternate" hreflang="x-default" href="https://xiaozhiwei.top/writing/feynman/">
+<link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/career-story.css">
+<meta property="og:type" content="article"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="看不懂 AI 写的代码，我给自己配了个「费曼技能」"><meta property="og:description" content="一个多小时连撞三堵墙，把一句吐槽磨成 70 多行技能；真用起来拦住了 AI 的坑，却又撞上了第四堵墙。">
+<meta property="og:url" content="https://xiaozhiwei.top/writing/feynman/"><meta property="og:image" content="https://xiaozhiwei.top/images/writing-feynman.webp">
+<meta property="og:image:alt" content="深色建筑体块经由淡蓝色剖切面打开，露出内部清晰的白色空间结构">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"看不懂 AI 写的代码，我给自己配了个「费曼技能」","description":"非科班靠 AI 做软件，看不懂大部分代码怎么把关？记录我照着 Matt Pocock 的思路，连撞三堵墙磨出一个 70 多行的费曼技能，并开源到 GitHub 的全过程。","inLanguage":"zh-CN","url":"https://xiaozhiwei.top/writing/feynman/","mainEntityOfPage":"https://xiaozhiwei.top/writing/feynman/","image":["https://xiaozhiwei.top/images/writing-feynman.webp"],"datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Person","name":"肖志伟","url":"https://xiaozhiwei.top/"}}</script>
+<meta name="dateUpdate" content="2026-12-18">
+</head>
+<body class="career-page">
+<header class="career-mast"><a href="../../">← 返回首页</a><a class="career-language" href="en/" hreflang="en" lang="en">English</a></header>
+<main><article>
+<header class="career-heading"><p class="career-kicker">AI 编程 / 工作流笔记</p>
+<h1>看不懂 AI 写的代码，<br>我给自己配了个<span class="nobr">「费曼技能」</span></h1>
+<p class="career-meta"><a href="../../#about">肖志伟</a> · <time datetime="2026-12-18">2026 年 12 月 18 日</time></p></header>
+<figure class="career-cover"><img src="../../images/writing-feynman.webp" alt="深色建筑体块经由淡蓝色剖切面打开，露出内部清晰的白色空间结构" width="1400" height="933" fetchpriority="high"></figure>
+<div class="career-prose">
+<p><a href="../ai-bridge/">上一篇</a>聊完我从设计院转行来做 AI Agent 之后，其实有一个最现实的问题一直没展开聊：</p>
+<p><strong>非科班出身，写代码从头到尾都是 AI 当主力，项目越做越大，自己又看不懂大部分代码——到底怎么敢点合入的？</strong></p>
+<p>说实话，这个问题我到现在也没法拍胸脯说彻底解决了。</p>
+<p>但就在这周，我确实被一个特别具体的小麻烦硌到了。</p>
+<p>那天我在改一个“继续对话怎么沿用旧配置”的底层逻辑。AI 改完方案，甩过来一大段满屏英文类名、函数名和状态词的技术说明，末尾还挂着一句“对中断态维持 <code>fail-closed</code> 拦截”。</p>
+<p>我盯着屏幕愣了好几秒：每个字都认识，连起来到底改了啥、会不会把别的弄坏，我心里完全没底。</p>
+<p>实在扛不住，我直接回了它一句：</p>
+<blockquote><p>“去掉尝试让我看代码或者默认我能看懂专有名词的部分，讲得更像在给外行人解释。”</p></blockquote>
+<p>没想到，AI 按这句话重讲了一遍之后，我一下就听明白了。</p>
+<p>紧接着我冒出个念头：之前看社区大佬 Matt Pocock 聊过用费曼式讲解和 Skills 把人机沟通做成固定套路——<strong>既然这句话这么管用，我能不能把它做成项目里的一个技能，以后每次它要给我讲方案，都直接按这套来说人话？</strong></p>
+<h2>01 刚写完第一版，我就连撞了三堵墙</h2>
+<p>一开始我以为这事挺简单，不就是写几句提示词让 AI “说人话”吗？</p>
+<p>结果真把它往项目里落，短短一个多小时，我连撞了三堵墙。</p>
+<p><strong>第一堵墙：差一点把后台干活的 AI 也给“教傻了”。</strong></p>
+<p>AI 帮我起的第一版名字叫 <code>feynman-proposal</code>，里面还立了一条铁律——“零代码泄漏”，只要写说明就绝不许提代码和文件路径。</p>
+<p>我扫了一眼就觉得不对劲。</p>
+<p>项目里可不只是“AI 在跟我聊天”。很多时候是主 Agent 在给子 Agent 派活、不同任务线程在互发协作消息，或者是定时任务半夜自己醒过来巡检，还有专门写给 AI 自己看的工作日志和文档。</p>
+<p>如果把“讲大白话”做成全局死规矩，AI 跟 AI 沟通也开始打比方讲故事，那整个后台不就乱套了？</p>
+<p>而且“零代码泄漏”也太一刀切了。有时候 AI 帮我生成了报告、截图或者技能文档，我就是要点开看的，一刀切全拦住反而误伤了自己。</p>
+<p>我先让它把名字砍成简短的专有名词 <code>feynman</code>（少一点误触发），再把死规矩松开：<strong>讲解道理时不靠源码符号糊弄人，但真正需要人点开查看的交付产物链接照常给。</strong></p>
+<p><strong>刚改完，第二堵墙就来了：黑名单根本列不完。</strong></p>
+<p>为了防止误触发，AI 在技能的触发描述里老老实实列了一长串黑名单：不能用于子 Agent、不能用于跨线程协作、不能用于定时任务、不能用于工作日志……写得又长又绕。</p>
+<p>我直接喊停了。</p>
+<p>技能的触发描述本来就该极简，它的作用是让 AI 一眼知道<strong>什么时候该用</strong>，不是在门口教它怎么用。非使用场景那么多，今天列十条，明天冒出第十一条，<strong>黑名单是永远穷举不完的</strong>。</p>
+<p>最后我让它把黑名单全删了，直接改成极简的<strong>白名单</strong>——整个触发描述压成一句话：</p>
+<blockquote><p><strong>“仅在直接向真人用户讲解方案、取舍或结论时使用。”</strong></p></blockquote>
+<p>只有同时满足“对面是真人”和“正在讲方案、取舍或结论”才启用；如果我明确点名要看某个接口或字段，那就照常给，别自作主张删掉。就这一刀切下去，整个技能瞬间清爽了。</p>
+<p><strong>结果没清净两分钟，第三堵墙又冒出来了：全藏起术语，反倒像在哄小孩。</strong></p>
+<p>改着改着，AI 又滑到了另一个极端——把所有专业词全消灭了，统统换成口语。</p>
+<p>我翻着它写的改写对照表，越看越别扭。</p>
+<p>像“历史上下文交接”这种望文生义的中文词，我本来就能看懂，强行拆成大白话反而啰嗦；但像 <code>fail-closed</code> 这种英文缩写，我是真懵。</p>
+<p>更关键的是，<strong>外行不是不想学，是不想一上来就被一屏幕黑话砸晕。</strong></p>
+<p>我跟 AI 说：“其实某些专有名词我还是希望能给出来的，这样我不仅能当场看懂，用久了还能顺带把这些词学会。”</p>
+<p>于是才定下了这个技能里我自己用着最顺手的一条规矩——<strong>把词分成两类处理</strong>：</p>
+<ul>
+<li>内部代码符号（类名、函数名、行号、字段名）：我没主动问，就彻底剔除；</li>
+<li>有通用价值的行业专有名词（比如 <code>fail-closed</code>、幂等、配置快照）：<strong>人话在前，术语附后</strong>。先把具体的生活场景讲透，再顺手把专业词挂在后面。</li>
+</ul>
+<p>有意思的是，合入前的自动代码审查还顺手揪出个小乌龙：AI 写示例时一不小心把 <code>fail-closed</code>（拿不准时先停住、不盲目放行）和<strong>幂等</strong>（网络抖动重试多次，后台认出是同一笔请求，最终也只生成一张订单、不重复扣款）混在了同一个例子里。</p>
+<p>如果让 AI 把专有名词教歪了，那比不教还坑。赶紧拆成两个独立的场景例子，这一版才算真正合进仓库。</p>
+<h2>02 真正上场实战：把黑盒撬开一条缝之后，外行也能揪出问题</h2>
+<p>技能配好没两天，就撞上了一次硬核实战。</p>
+<p>那次在修子 Agent 并发调度和限流恢复的底层问题。AI 改完跑完测试，默认发给我的是这样一段技术汇报（下面引用块里都是当时真实对话的脱敏原文）：</p>
+<blockquote><p>已完成修复并推送至草稿 MR，目标分支为 develop。<br>P0-1 瞬态 429：支持自动退避、遵守 Retry-After、保留进度及主动取消。<br>P0-2 连带取消：隔离独立子任务，补充取消原因和重排指引。<br>P0-3 并发调度：启动前复核资源与槽位，退避期间释放许可，恢复时重新获取。<br>P1-1 历史留存：修复无参查询被错误编号过滤的问题，支持近期历史、耗时及脱敏诊断。<br>请求体评估也已写入 MR。工具数量随权限和配置变化，256k 是输出上限。建议轻量任务按需加载工具，根据实际输出数据确定预算，本次未强制降低上限。</p></blockquote>
+<p>坦白说，对着这一段，我大概知道它修了不少东西，但每条改完到底影响了什么、有没有隐含问题，我一眼看不透。</p>
+<p>我只回了一句：<strong>“用费曼技能说明。”</strong></p>
+<p>下一轮，它发回来了这段原文：</p>
+<blockquote><p>你可以把主 Agent 理解成一个项目经理，子 Agent 就是他手下的员工，模型服务商则是所有员工共用的外部服务。这次修复的核心，就是让这个项目经理带领多个员工工作时，具备应对突发情况的能力。</p>
+<p>模型服务商告诉 C，当前请求太多，请稍后再来。这就是所谓的 HTTP 429。……这就好比一个员工打电话遇到占线，结果整个项目组都有可能被迫停工。</p>
+<p>现在子 Agent 会保留已经完成的工作，进入等待状态，到时间后自动重试。连续失败后，等待时间大致按 1 秒 → 2 秒 → 4 秒 → 8 秒 → 16 秒增长，这叫做指数退避。等待模型恢复的员工，会把自己的执行名额让给其他员工，这叫做故障隔离。</p>
+<p>假设你去公司前台询问：“帮我查一下今天所有员工的工作记录。”前台却擅自给这次查询生成了一个编号，例如 8888，然后拿着这个编号去查询工作编号为 8888 的员工。显然之前安排的工作没有一个叫 8888，于是返回空列表。</p>
+<p>如果系统保存了可靠的工作进度，原来的工作目录、会话上下文、已有成果都会保留，这种可以恢复的工作进度，叫做检查点（Checkpoint）。</p></blockquote>
+<figure><a href="../../images/feynman-compare.webp"><img src="../../images/feynman-compare.webp" alt="同一次底层修复的脱敏实录对比：左侧是 AI 原本的技术汇报，右侧是用费曼技能后的原文讲解" width="2000" height="1232" loading="lazy" decoding="async"></a><figcaption>同一次底层修复：AI 原本的技术汇报 vs 用费曼技能后的原文（点击可查看大图）</figcaption></figure>
+<p>这一轮读完，前面那堆黑话一下就透亮了。</p>
+<p>你看它带出专有名词的节奏：先说“员工打电话遇到占线，等 1 秒、2 秒、4 秒、8 秒再试”，再告诉你这叫 <code>HTTP 429</code> 和<strong>指数退避</strong>；先说“等待恢复的员工把执行名额让给别人”，再告诉你这叫<strong>故障隔离</strong>；看到“前台擅自编了个 8888 去查员工名单”，我一下就乐了，瞬间明白那个空列表 Bug 荒唐在哪。</p>
+<p>这样当场能听明白，用久了也顺带攒下一些准确的词，下回再跟 AI 沟通会顺不少。</p>
+<p><strong>更关键的是，摊开讲成大白话之后，我真的看出了不对劲的地方。</strong></p>
+<p>就在那份费曼说明的最后一段，AI 顺带给了个建议，说某个 <code>256k</code> 的上限也值得再往低压一压。</p>
+<p>换作以前对着满屏黑话，这句埋在角落里的建议，我大概率随手就点头放过了。</p>
+<p>但顺着大白话看清来龙去脉之后，我直接让它打住：模型本身支持多大就留多大，没必要额外给它设上限；真要优化的话，去清掉重复提示词和冗余工具定义这类无意义占用更实在。</p>
+<p>AI 当场收回了这个建议，改成按要求去清冗余占用。</p>
+<p>前几天改线程间消息唤醒和界面气泡样式也是差不多。AI 给方案的时候顺手夹了一大段要改底层上下文主线的设计，我扫一眼发现范围飘了，直接让它收回来只改 UI；还有它原本打算给协作气泡加一圈强调色描边，我让它反过来做弱化，别抢正常对话的视线。</p>
+<p>那两轮干完，我心里才算真踏实了一点。</p>
+<p><strong>非科班靠 AI 做项目，其实没必要硬装自己能看懂每一行代码。</strong>把底层改动翻译成人话之后，靠常识守住<strong>方向、改动边界和产品体感</strong>这三道关，远比硬盯着看不懂的源码发呆靠谱得多。</p>
+<h2>03 它现在还远不够好用：我撞上了第四堵墙</h2>
+<p>话说到这儿，我也得老实交代一句：这个费曼技能现在远谈不上多好用，我自己用下来，很快撞上了<strong>第四堵墙</strong>。</p>
+<p><strong>它还不会进化。</strong></p>
+<p>用得越多，这件事越明显。像 <code>HTTP 429</code>、<code>指数退避</code>、<code>fail-closed</code>、<code>检查点</code> 这些词，其实讲过一两遍之后，我已经彻底记住了。</p>
+<p>但现在的技能文件是静态的，AI 根本不知道<strong>哪些专有名词我已经学会了、哪些专有名词还陌生需要继续解释</strong>。</p>
+<p>结果就是每次碰到类似改动，它还是容易从头按同一套深浅重新讲一遍。头两回觉得贴心，用熟了之后就会觉得有点啰嗦。</p>
+<p>理想的费曼技能，应该能跟着人一起成长——已经懂的词以后直接用，遇到新冒出来的黑话再摊开打比方。至于怎么记录“哪些词已经学会了”、怎么避免词库越记越脏，我目前也还没折腾出满意的办法。</p>
+<h2>04 把这 70 多行开源出来，一起慢慢补</h2>
+<p>这个费曼技能一共也就七十来行，没什么高深黑科技，就是照着 Matt Pocock 的思路，结合我一个非科班的真实痛点，边踩坑边改出来的一份土配置。</p>
+<p>我已经把它脱敏开源放到了 GitHub 上：<a href="https://github.com/ZhiweiXiao98/skills">ZhiweiXiao98/skills</a>（技能文件在 <a href="https://github.com/ZhiweiXiao98/skills/blob/main/skills/feynman/SKILL.md">skills/feynman/SKILL.md</a>），感兴趣的话可以直接拿去看，按自己的习惯随便改。</p>
+<p>从设计院画图转行来做软件，以前我总觉得看不懂代码就只能硬着头皮补课；现在倒觉得，至少先给自己备个能把黑盒打开看一眼的土办法，心里会比硬装看懂踏实得多。</p>
+<p>至于怎么让费曼技能“记住我已经学会了哪些词、跟着人一起进化”，目前我也还在摸索。如果你平时也有把关 AI 代码的顺手办法，或者对怎么让技能进化有想法，欢迎在 <a href="https://github.com/ZhiweiXiao98/skills">GitHub</a> 或<a href="https://www.zhihu.com/question/2063023032499704220/answer/2116941494619739830">知乎</a>上一起聊聊。</p>
+</div>
+<footer class="career-links" aria-label="相关链接"><a href="https://github.com/ZhiweiXiao98/skills">费曼技能源码（GitHub）↗</a><a href="https://www.zhihu.com/question/2063023032499704220/answer/2116941494619739830">知乎精简回答 ↗</a><a href="../ai-bridge/">上一篇：转行做 AI Agent ←</a><a href="../../#work">回到作品集 ←</a></footer>
+</article></main></body></html>
