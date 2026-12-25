@@ -11,7 +11,7 @@
 <meta property="og:type" content="article"><meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="让 AI 互相审代码，结果一晚上来回拉扯 59 轮，把 209 行改成了 1.37 万行。"><meta property="og:description" content="嫌 AI 自审老打 100 分上了跨模型严审，结果一夜连拉 59 轮、209 行滚成 1.37 万行。四天折腾下来，把「考官」降格成「同事」加 3 轮轻刹车才是解药。">
 <meta property="og:url" content="https://xiaozhiwei.top/writing/cqa/"><meta property="og:image" content="https://xiaozhiwei.top/images/writing-cqa.webp">
-<meta property="og:image:alt" content="等轴建筑微缩模型示意图：左侧纠缠打结的深色金属回环象征失控的互审死循环，经剪枝理顺后汇入中间精工切槽的暗玄武岩线性审查通道，依次穿过三座等距暖象牙石灰石审查门框，两侧平等安放两座同行复核体块以冰蓝细线轻触协作，右侧五股光流收束为一道笔直光束落于单体象牙交付块的暖琥珀验收光点上">
+<meta property="og:image:alt" content="俯拍暗调建筑师绘图桌实景：底层叠放画满密集红铅笔修改圈与草图网格的旧硫酸纸，左上角放着一支用过的木质红铅笔；最顶层覆上一张微皱半透明磨砂硫酸纸柔化繁杂旧稿，纸面上只留几笔干净克制的暖象牙白定案结构弧线与十字基准刻度，右侧安静搁着黑色阳极氧化建筑三角比例尺与哑光黑金属制图笔">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让 AI 互相审代码，结果一晚上来回拉扯 59 轮，把 209 行改成了 1.37 万行。","description":"嫌 AI 自审老给自己打 100 分，我翻完历史记录给它上了跨模型严审。结果第二天醒来直接看傻：两个 AI 连夜来回拉扯 59 轮，把 209 行修复撑成 1.37 万行，分数越修越低。四天折腾下来，真正救命的反而是做减法。","inLanguage":"zh-CN","url":"https://xiaozhiwei.top/writing/cqa/","mainEntityOfPage":"https://xiaozhiwei.top/writing/cqa/","image":["https://xiaozhiwei.top/images/writing-cqa.webp"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Person","name":"肖志伟","url":"https://xiaozhiwei.top/"}}</script>
 <meta name="dateUpdate" content="2026-12-25">
@@ -22,7 +22,7 @@
 <header class="career-heading"><p class="career-kicker">AI 编程 / 工作流复盘</p>
 <h1>让 AI 互相审代码，<br>结果一晚上来回拉扯 <span class="nobr">59 轮</span>，<br>把 209 行改成了 <span class="nobr">1.37 万行</span>。</h1>
 <p class="career-meta"><a href="../../#about">肖志伟</a> · <time datetime="2026-12-25">2026 年 12 月 25 日</time></p></header>
-<figure class="career-cover"><img src="../../images/writing-cqa.webp" alt="等轴建筑微缩模型示意图：左侧纠缠打结的深色金属回环象征失控的互审死循环，经剪枝理顺后汇入中间精工切槽的暗玄武岩线性审查通道，依次穿过三座等距暖象牙石灰石审查门框，两侧平等安放两座同行复核体块以冰蓝细线轻触协作，右侧五股光流收束为一道笔直光束落于单体象牙交付块的暖琥珀验收光点上" width="1400" height="933" fetchpriority="high"></figure>
+<figure class="career-cover"><img src="../../images/writing-cqa.webp" alt="俯拍暗调建筑师绘图桌实景：底层叠放画满密集红铅笔修改圈与草图网格的旧硫酸纸，左上角放着一支用过的木质红铅笔；最顶层覆上一张微皱半透明磨砂硫酸纸柔化繁杂旧稿，纸面上只留几笔干净克制的暖象牙白定案结构弧线与十字基准刻度，右侧安静搁着黑色阳极氧化建筑三角比例尺与哑光黑金属制图笔" width="1400" height="933" fetchpriority="high"></figure>
 <div class="career-prose">
 <p>前两天早上起来，我发现昨晚的几个 AI 任务跑了一宿居然还没停，点开后台记录盯着屏幕愣了好几秒。</p>
 <p>一个本来只改了 <strong>209 行代码</strong>的小修复，居然被两个 AI 连夜互审了 <strong>59 轮</strong>，硬生生撑到了 <strong>1.37 万行</strong>。</p>
