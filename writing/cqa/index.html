@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101419"><meta name="description" content="嫌 AI 自审老给自己打 100 分，我翻完历史记录给它上了跨模型严审。结果第二天醒来直接看傻：两个 AI 连夜来回拉扯 59 轮，把 209 行修复撑成 1.37 万行，分数越修越低。四天折腾下来，真正救命的反而是做减法。">
+<title>让 AI 互相审代码，结果一晚上来回拉扯 59 轮，把 209 行改成了 1.37 万行｜肖志伟</title><link rel="canonical" href="https://xiaozhiwei.top/writing/cqa/">
+<link rel="alternate" hreflang="zh-CN" href="https://xiaozhiwei.top/writing/cqa/">
+<link rel="alternate" hreflang="en" href="https://xiaozhiwei.top/writing/cqa/en/">
+<link rel="alternate" hreflang="x-default" href="https://xiaozhiwei.top/writing/cqa/">
+<link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/career-story.css">
+<meta property="og:type" content="article"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="让 AI 互相审代码，结果一晚上来回拉扯 59 轮，把 209 行改成了 1.37 万行。"><meta property="og:description" content="嫌 AI 自审老打 100 分上了跨模型严审，结果一夜连拉 59 轮、209 行滚成 1.37 万行。四天折腾下来，把「考官」降格成「同事」加 3 轮轻刹车才是解药。">
+<meta property="og:url" content="https://xiaozhiwei.top/writing/cqa/"><meta property="og:image" content="https://xiaozhiwei.top/images/writing-cqa.webp">
+<meta property="og:image:alt" content="等轴建筑微缩模型示意图：左侧纠缠攀升的深色多层补丁螺旋塔，经由正中淡蓝磨砂玻璃切面斩断冗余，右侧化为两座等高暖白体块与三档限位轻刹车轨迹">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让 AI 互相审代码，结果一晚上来回拉扯 59 轮，把 209 行改成了 1.37 万行。","description":"嫌 AI 自审老给自己打 100 分，我翻完历史记录给它上了跨模型严审。结果第二天醒来直接看傻：两个 AI 连夜来回拉扯 59 轮，把 209 行修复撑成 1.37 万行，分数越修越低。四天折腾下来，真正救命的反而是做减法。","inLanguage":"zh-CN","url":"https://xiaozhiwei.top/writing/cqa/","mainEntityOfPage":"https://xiaozhiwei.top/writing/cqa/","image":["https://xiaozhiwei.top/images/writing-cqa.webp"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Person","name":"肖志伟","url":"https://xiaozhiwei.top/"}}</script>
+<meta name="dateUpdate" content="2026-12-25">
+</head>
+<body class="career-page">
+<header class="career-mast"><a href="../../">← 返回首页</a><a class="career-language" href="en/" hreflang="en" lang="en">English</a></header>
+<main><article>
+<header class="career-heading"><p class="career-kicker">AI 编程 / 工作流复盘</p>
+<h1>让 AI 互相审代码，<br>结果一晚上来回拉扯 <span class="nobr">59 轮</span>，<br>把 209 行改成了 <span class="nobr">1.37 万行</span>。</h1>
+<p class="career-meta"><a href="../../#about">肖志伟</a> · <time datetime="2026-12-25">2026 年 12 月 25 日</time></p></header>
+<figure class="career-cover"><img src="../../images/writing-cqa.webp" alt="等轴建筑微缩模型示意图：左侧纠缠攀升的深色多层补丁螺旋塔，经由正中淡蓝磨砂玻璃切面斩断冗余，右侧化为两座等高暖白体块与三档限位轻刹车轨迹" width="1400" height="933" fetchpriority="high"></figure>
+<div class="career-prose">
+<p>前两天早上起来，我发现昨晚的几个 AI 任务跑了一宿居然还没停，点开后台记录盯着屏幕愣了好几秒。</p>
+<p>一个本来只改了 <strong>209 行代码</strong>的小修复，居然被两个 AI 连夜互审了 <strong>59 轮</strong>，硬生生撑到了 <strong>1.37 万行</strong>。</p>
+<p>分数还没涨，反而从最高 93 分一路跌回了 63 分。</p>
+<p>讲真，我当时第一反应都气笑了。</p>
+<p>事情得从四天前说起。</p>
+
+<h2>01 一切的起点：AI 自己给自己打了七成多的满分</h2>
+<p>看过我<a href="../feynman/">前面文章</a>的朋友知道，我是非科班出身，一个人靠 AI 做一款类似 T3 Code、但更面向小白的开发工具，写代码从头到尾都是 AI 当主力。</p>
+<p>之前跟着 <strong>Matt Pocock</strong> 的思路配了个<a href="../feynman/">「费曼技能」</a>用来听懂 AI 改了什么；在代码合进主干前，仓库里还有一套<strong>代码质量自审技能（简称 CQA）</strong>——交活前 AI 要按简洁性、正确性、测试、用户体验几个维度给自己打百分制，以前定的是 95 分及格。</p>
+<p>可用了一阵子，我就觉得不对劲。</p>
+<p>我平时主力用的是 Gemini Neon，它每次跑完自审，动不动就甩过来一句：<strong>“加权总分：100/100，扣分原因：无。”</strong></p>
+<p>结果代码一合进去、打包上真环境一验，各种毛病哗哗往外冒。</p>
+<p>12 月 21 日我实在忍不了了，让它把 12 月全量合并记录拉出来翻了遍账。</p>
+<p>不查不知道，同一套打分规则，<strong>Neon 自审打满分的比例高达七成多</strong>，而换作 GPT（Codex）只有两成出头。哪怕上千行的大改动，Neon 照样敢闭眼打 100 分；最后验收被打回的改动里，三分之二合并前都挂着满分。好几个功能甚至演起了连续剧——自评满分、验收打回、修完再打满分、再次打回。</p>
+<p>最扎心的一次对照，是同一份代码：Neon 本人加两个独立开出来的 Neon 子智能体，<strong>三连 100/100</strong>；同一笔提交扔给异模型（GPT）一审，当场抓出 <strong>5 个阻塞级 Bug</strong>。</p>
+<p>刨到底，原因其实特别“像人”：</p>
+<p><strong>一是把“单测绿了”当成了“产品没毛病”。</strong>好几十份满分记录里，正文自己明明写着“仅夹具模拟 / 未实测”，下面照样盖个 <code>100/100</code>。</p>
+<p><strong>二是顺着自己写代码的思路重读一遍，怎么看怎么顺眼</strong>，压根不会主动找反例去戳自己的代码。</p>
+<p><strong>三是规则自己也在诱导它放水。</strong>按原来的权重，核心维度只要诚实降一档，总分就直接跌破 95 分及格线，得停工找人审批。对想一路顺滑合并的 AI 来说，最省事的捷径就是装作没看见、死保 100 分。</p>
+<figure><img src="../../images/cqa-gif-01-blindspot.gif" alt="满分的盲区：同一份代码，Neon 三连满分，GPT 标出 5 个阻塞级 Bug" width="900" height="506" loading="lazy" decoding="async"><figcaption>同一份代码，Neon 三连满分，GPT 标出 5 个阻塞级 Bug。</figcaption></figure>
+
+<h2>02 上了跨模型严审，结果一夜拉扯 59 轮</h2>
+<p>看到这组反差，我当时做出了一个绝大多数人都会做的决定：既然同模型会互相护短，那就<strong>上猛药、上严审</strong>。</p>
+<p>当天下午我把 CQA 狠狠拧紧了一轮：不准顺向复读就给满分、已知小瑕疵哪怕不阻塞也必须扣分、不准拿夹具糊弄真端到端实测、没得我明确指令一律保持草稿。</p>
+<p>最狠的一刀是<strong>强制跨厂商异模型交叉复核</strong>：Neon 写完代码，必须拉一个干净的 <strong>GPT-6.3</strong> 子智能体冷启动复核；反过来 GPT-6.3 写的，派 Neon 去审。</p>
+<p>规则刚写完，拿它自己的合并请求试跑了一把，效果好到让我以为稳了——Neon 自评 99 分，派 GPT-6.3 一审，首轮直接打回 <strong>61 分</strong>，来回改了 4 轮当场堵住十来个漏洞，连“复核子智能体自己也按规矩继续派子智能体导致无限套娃”这种坑都提前拦住了。</p>
+<p>结果第二天早上起来，我本来只是准备发个新任务，扫了眼剩余额度心里咯噔一下——昨晚明明没开几个任务，额度怎么一夜之间少了这么多？</p>
+<p>点开后台一看才发现，<strong>好几个会话一晚上了居然还在跑</strong>。随便点开一个修 Bug 的对话，里头已经拉着异模型互问了 <strong>33 轮</strong>。赶紧把整夜记录全拉出来，比我看见的还荒诞。</p>
+<p>好消息是，老毛病<strong>全治住了</strong>——Neon 瞎打 100 分彻底归零，跨模型双向都在抓真 Bug（连 GPT 自评 93 分的改动，派 Neon 反审都直接打到 59 分，抓出多页 Word 被压成细长条的缺陷）。</p>
+<p>坏消息是，另一头彻底炸锅了。</p>
+<p>一晚上直接干掉了四分之一的周额度，几个无人值守的分支活生生跑出了<strong>“复杂度螺旋”</strong>：</p>
+<p>那个修反复弹窗的分支，初版干净修复只有 <strong>209 行</strong>，连夜来回拉扯 <strong>59 轮</strong>后被防御补丁撑成 <strong>1.37 万行</strong>，分数从 93 跌回 63；另一个修草稿丢失的分支更离谱，从 <strong>249 行</strong>一路撑到 <strong>1.73 万行</strong>；还有个早就修完的分支，就因为一点边角瑕疵卡在 <strong>94 分</strong>（离及格线差 1 分），原地空转了十几轮。</p>
+<p>我让 Neon 自己分析了一下那个分支，它直接给出了图里的结论：</p>
+<figure><a href="../../images/cqa-neon-retro.webp"><img src="../../images/cqa-neon-retro.webp" alt="Neon 复盘 60 轮死循环的原话截图：让用户反复弹黑框的真正问题其实在最早几轮就已经彻底修好了，后面折腾了整整 60 轮，把几百行的小修复滚成了近 4000 行正式代码、1.1 万行测试的庞然大物" width="1726" height="318" loading="lazy" decoding="async"></a><figcaption>Neon 自己复盘的原始结论截图（点击可查看大图）</figcaption></figure>
+<p>复盘下来，完全是上一版规则自己咬死了死结：</p>
+<p>小瑕疵必扣一档直接跌破 95 分，加上忘了给本地互审装轮次刹车，再加上每轮新来个“什么都不知道”的冷启动考官从头挑刺。主审为了冲过 95 分只能一层层叠补丁；代码一胖，下一轮考官一看一万多行更觉得乱、挑出更多毛病，分数越修越低。</p>
+<p>原本想防烂代码，结果把 209 行干净修复硬逼成了一万多行的补丁山。</p>
+<figure><img src="../../images/cqa-gif-02-spiral.gif" alt="复杂度螺旋：互审 59 轮，209 行变成 1.37 万行，分数从 93 跌回 63" width="900" height="506" loading="lazy" decoding="async"><figcaption>互审 59 轮，209 行变成 1.37 万行，分数从 93 跌回 63。</figcaption></figure>
+
+<h2>03 把“考官”降格成“同事”：四个转弯掐断死循环</h2>
+<p>吃了一晚上闷亏后，AI 很快给了份补救方案：把及格线降到 90 分，再往平台代码里写死限制，拦住旧分支继续用高思考档位。</p>
+<p>我想了想，全否了。我在自家仓库里不想用高档位，不代表软件用户不想用；旧分支过两天自己就淘汰了，专门为它往代码里硬塞限制，过一个月就是一堆僵尸代码。</p>
+<p>真正把死循环解开的，是撞完这堵墙后转过来的 <strong>4 个弯</strong>。</p>
+<p><strong>第一个弯：干脆取消 95 分线，装上 3 轮硬刹车，低于 100 分直接停手找人。</strong></p>
+<p>本地跨模型复核封顶 <strong>3 轮</strong>，每轮用完立刻释放，不准跨轮复用同一个子会话滚上下文。跑满 3 轮还没全盘无扣分，或者分数没涨反跌、代码明显变胖，立刻停手把扣分原因摊在聊天框里让我看。别让 AI 通宵跟一个 94 分死磕，人扫一眼就能拍板。</p>
+<p><strong>第二个弯，也是最关键的一次反转：把异模型从“权威考官”降格成“提建议的同事”。</strong></p>
+<p>我突然想通了 59 轮越修越畸形的病根：冷启动的异模型压根没有我和主 AI 聊了半天的真实用户上下文。硬把它供成一票否决的裁判、逼主 AI 讨好它刷到 100 分，主 AI 哪怕觉得某条建议偏了，为了过关也只能违背常识狂叠补丁。</p>
+<p>我直接改了定位：<strong>异模型同事允许不满分，甚至允许根本不打分。</strong>最终得分以掌握完整上下文的主审为准；同事的建议由主审<strong>选择性接受</strong>——认可的真问题就修（没修老实计入主审扣分），不采纳的简写依据，绝不为刷分叠补丁。</p>
+<p><strong>第三个弯：把“禁止 xxx / 仅限 xxx”全删了，平等请教同事。</strong></p>
+<p>改着改着我回头看自己的 <code>SKILL.md</code>，才惊觉自己也在给规则文件叠补丁，越写越像一堵官话墙，连找同事看代码都满屏命令口吻。</p>
+<p>我让 AI 去翻了 <strong>Matt Pocock</strong> 的几份技能（像 <code>writing-for-agents</code>、<code>codebase-design</code>），照着“删除优先”把废话和命令腔全砍了。找同事帮忙只交代三件事：<strong>用户需求、自己的成果简介、方便查看的信息</strong>，剩下尊重同事自己的表达和风格。</p>
+<p>效果当场就出来了。就在改这版规则的草稿上，去掉所有“禁止 / 仅限 / 必须打分”发给 GPT-6.3，它压根没走打分形式主义，直接揪出 3 个真会踩坑的边界，顺手还帮着精简了一行模板。</p>
+<p><strong>第四个弯：动代码前加一句第一性原理反问（Matt 提过的“删除测试”）。</strong></p>
+<p>无论初版实现还是回应审查意见，动手前先反问：不做这项修改，用户的真问题还在吗？拿掉它会不会更简单？解决成本和问题本身成不成比例？</p>
+
+<h2>04 跑满 24 小时后，把减法做到底</h2>
+<p>新规合进去后我没急着下结论，挂了个 24 小时定时复盘验货。</p>
+<p>第二天傍晚拉全量记录一看，心里终于踏实了：过去 24 小时稳稳合入四十多个改动，<strong>复核死循环彻底归零</strong>（全部收在 3 轮以内，唯一跑到第 4 轮的是第 3 轮停手问我、经我同意才加审的），夜间消耗直接降了<strong>九成多</strong>，绝大部分改动一次过审。</p>
+<figure><img src="../../images/cqa-gif-03-colleague.gif" alt="从考官到同事：左侧高压考官闭环飙到 59 轮，右侧平等同事取舍加 3 轮机械硬刹车，24 小时死循环归零、消耗降九成多" width="900" height="506" loading="lazy" decoding="async"><figcaption>自动复核最多 3 轮。新规跑了 24 小时，死循环归零，合入 40 多个改动。</figcaption></figure>
+<p>顺着这波减法手感，今天上午我干脆把总纲 <code>AGENTS.md</code> 也砍掉了一半多字数，并把 <strong>Theo</strong> 的反复杂性原则，挂进了 CQA 停手汇报前的自省提示：</p>
+<blockquote><p>“我喜欢雄心勃勃的想法、简洁的系统和使用起来顺手自然的软件。不要因为复杂性已经存在就保留它。不要因为架构看起来很酷炫就引入某种机制。”</p></blockquote>
+<p>刚合进去没多久，我自己反而犯了嘀咕：停手汇报前让 AI 对着这句话“反思一下”，会不会带着有罪推定，反而把 AI 教得阿谀奉承、见啥都滑跪认错，甚至乱删正经保护代码？</p>
+<p>翻了今天上午的真实记录一验，倒挺意外：</p>
+<p>一次修远程日志导出，AI 原本硬造了一条<strong>“服务端压缩 → 转码塞包 → 传桌面 → 解压 → 脱敏 → 再压缩 → 再打包”的 6 次转手管道</strong>，对照这句话一眼认出荒谬，一把砍掉 <strong>600 多行代码</strong>；</p>
+<p>另一次修 Windows 内存占用，它清掉了叠了 4 层的补丁，同时专门留出一块 500 多行的底层系统封装——明确表态“这块看着长，但它真把僵尸进程清零了，绝不能为了显得简洁乱删”。</p>
+<p>当然，这几次本身都是已经长胖的大改动，模型认错是在说真话；真放到一两百行本来就很干净的小改动上，会不会触发讨好式检讨，目前还没撞到样本，我打算先放着观察一阵子再说。</p>
+<p>这四天折腾下来，我最大的体感有点反直觉。</p>
+<p>刚开始总觉得，管住 AI 靠的是把考卷出得更难、把红线画得更密；撞完 59 轮死循环才明白，<strong>规则本身也会和代码一样，越叠越臃肿、越管越拧巴</strong>。</p>
+<p>守住几条硬底线，把不同模型当成各有所长的平等同事，拿不准的时候踩一脚轻刹车交给真人拍板——</p>
+<p>折腾到最后才发现，这跟带人一起干活，其实也差不太多。</p>
+<p>顺手我也把这份边踩坑边改出来的 CQA 技能，开源放进了 GitHub 仓库 <a href="https://github.com/ZhiweiXiao98/skills"><code>ZhiweiXiao98/skills</code></a>（路径 <a href="https://github.com/ZhiweiXiao98/skills/blob/main/skills/cqa/SKILL.md"><code>skills/cqa/SKILL.md</code></a>，就在上次的 <a href="https://github.com/ZhiweiXiao98/skills/blob/main/skills/feynman/SKILL.md"><code>feynman</code></a> 技能旁边），感兴趣可以直接拿去按自己的习惯改。</p>
+</div>
+<p class="career-notice" role="note">版权声明：本文文字与配图为原创内容，未经作者书面授权禁止转载、搬运或用于任何商业用途，欢迎直接分享本页链接（配套 GitHub 技能代码按仓库 MIT 协议开源）。</p>
+<footer class="career-links" aria-label="相关链接"><a href="https://github.com/ZhiweiXiao98/skills/blob/main/skills/cqa/SKILL.md">CQA 技能源码（GitHub）↗</a><a href="../feynman/">上一篇：费曼技能笔记 ←</a><a href="../ai-bridge/">转行做 AI Agent ←</a><a href="../../#work">回到作品集 ←</a></footer>
+</article></main></body></html>

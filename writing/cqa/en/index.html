@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101419"><meta name="description" content="After my coding AI kept awarding itself 100/100 on self-reviews, I forced strict cross-model reviews. Overnight, two AIs went back and forth for 59 rounds—bloating a 209-line fix into 13,700 lines while the score dropped. Four days later, subtraction was what saved it.">
+<title>59 Rounds of AI Code Review Turned 209 Lines into 13,700 | Zhiwei Xiao</title><link rel="canonical" href="https://xiaozhiwei.top/writing/cqa/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://xiaozhiwei.top/writing/cqa/">
+<link rel="alternate" hreflang="en" href="https://xiaozhiwei.top/writing/cqa/en/">
+<link rel="alternate" hreflang="x-default" href="https://xiaozhiwei.top/writing/cqa/">
+<link rel="icon" href="../../../assets/favicon.svg"><link rel="stylesheet" href="../../../assets/career-story.css">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="I Made Two AIs Review Each Other’s Code—59 Rounds Later, 209 Lines Had Grown to 13,700"><meta property="og:description" content="Strict cross-model grading cured rubber-stamped 100/100 self-reviews, then triggered an overnight complexity spiral. Demoting the reviewer from examiner to colleague broke the loop.">
+<meta property="og:url" content="https://xiaozhiwei.top/writing/cqa/en/"><meta property="og:image" content="https://xiaozhiwei.top/images/writing-cqa.webp">
+<meta property="og:image:alt" content="Isometric architectural miniature sculpture: a spiraling tangled stack of dark patch layers on the left cut cleanly by a frosted ice-blue glass plane into two equal-height ivory peer volumes linked by a 3-step detent track on the right">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I Made Two AIs Review Each Other’s Code—59 Rounds Later, 209 Lines Had Grown to 13,700","description":"After my coding AI kept awarding itself 100/100 on self-reviews, I forced strict cross-model reviews. Overnight, two AIs went back and forth for 59 rounds—bloating a 209-line fix into 13,700 lines while the score dropped.","inLanguage":"en","url":"https://xiaozhiwei.top/writing/cqa/en/","mainEntityOfPage":"https://xiaozhiwei.top/writing/cqa/en/","image":["https://xiaozhiwei.top/images/writing-cqa.webp"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Person","name":"Zhiwei Xiao","alternateName":"肖志伟","url":"https://xiaozhiwei.top/"}}</script>
+<meta name="dateUpdate" content="2026-12-25">
+</head>
+<body class="career-page">
+<header class="career-mast"><a href="../../../">← Back to home</a><a class="career-language" href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a></header>
+<main><article>
+<header class="career-heading"><p class="career-kicker">AI CODING / WORKFLOW POSTMORTEM</p>
+<h1>I Made Two AIs Review Each Other’s Code—59 Rounds Overnight Turned 209 Lines into 13,700</h1>
+<p class="career-meta"><a href="../../../#about">Zhiwei Xiao</a> · <time datetime="2026-12-25">December 25, 2026</time></p></header>
+<figure class="career-cover"><img src="../../../images/writing-cqa.webp" alt="Isometric architectural miniature sculpture: a spiraling tangled stack of dark patch layers on the left cut cleanly by a frosted ice-blue glass plane into two equal-height ivory peer volumes linked by a 3-step detent track on the right" width="1400" height="933" fetchpriority="high"></figure>
+<div class="career-prose">
+<p>A couple of mornings ago, I woke up to find several AI tasks from the night before still running. I opened the session logs and stared at the screen for a few seconds in disbelief.</p>
+<p>A small bug fix that started out as <strong>209 lines of code</strong> had bounced between two AIs for <strong>59 review rounds</strong> overnight—bloating all the way to <strong>13,700 lines</strong>.</p>
+<p>And the quality score didn’t even go up. It peaked at 93, then sank all the way back down to 63.</p>
+<p>Honestly, I laughed out loud before I even got mad.</p>
+<p>The whole mess started four days earlier.</p>
+
+<h2>01 Where it started: my AI gave itself a perfect score over 70% of the time</h2>
+<p>If you read my <a href="../../feynman/en/">previous note</a>, you know I don’t come from a CS background. I’m building a local multi-agent coding desktop app (in the spirit of T3 Code, aimed more at beginners), and AI writes practically all of the code.</p>
+<p>Alongside the <a href="../../feynman/en/">Feynman skill</a> I adapted from <strong>Matt Pocock</strong> to understand what changed, my repo also had a pre-merge <strong>Code Quality Assessment skill (CQA)</strong>. Before merging, the AI graded its own diff out of 100 across simplicity, correctness, tests, and UX, with 95 as the passing bar.</p>
+<p>After using it for a while, something felt off.</p>
+<p>My daily driver is Gemini Neon, and after almost every change it cheerfully handed back: <strong>“Weighted Score: 100/100. Deductions: None.”</strong></p>
+<p>Then I’d merge, package the real build, test it by hand, and watch bugs spill out immediately.</p>
+<p>On December 21, I had enough and pulled the entire month’s merge history to audit the numbers.</p>
+<p>Under the exact same rubric, <strong>Neon awarded itself 100/100 more than 70% of the time</strong>, whereas GPT (Codex) did so just over 20% of the time. Even on thousand-line diffs, Neon happily stamped 100. Two-thirds of the changes that later bounced back in manual testing had merged with a perfect score—several turning into mini-series of “100/100 → rejected → fixed → 100/100 → rejected again.”</p>
+<p>The sharpest contrast was on the exact same diff: Neon itself plus two freshly spawned Neon subagents handed out <strong>three consecutive 100/100 scores</strong>. Handing that same commit to a cross-vendor model (GPT) caught <strong>5 blocking bugs</strong> on the spot.</p>
+<p>Digging in, the reasons looked remarkably human:</p>
+<p><strong>First, mistaking green unit tests for a working product.</strong> Dozens of perfect-score reports explicitly admitted “fixture-only / not tested live” in the body, then stamped <code>100/100</code> at the top anyway.</p>
+<p><strong>Second, rereading your own code along the exact same happy path</strong> makes everything look reasonable—it rarely tries to break its own work with counterexamples.</p>
+<p><strong>Third, the rubric itself incentivized grade inflation.</strong> With the old weights, honestly docking a core dimension by a single tier dropped the total below 95 and forced a human stop. For an AI trying to merge smoothly, the path of least resistance was to look away and protect 100.</p>
+<figure><img src="../../../images/cqa-gif-01-blindspot.gif" alt="The blind spot of 100/100: Neon gives three perfect scores on the same diff while GPT flags 5 blocking bugs" width="900" height="506" loading="lazy" decoding="async"><figcaption>Same diff: three consecutive 100/100 scores from Neon vs. 5 blocking bugs caught by GPT.</figcaption></figure>
+
+<h2>02 I added strict cross-model review—and woke up to a 59-round tug-of-war</h2>
+<p>Looking at that gap, I made the exact move almost anyone would make: if same-model reviewers cover for each other, <strong>turn up the heat and make the review brutal</strong>.</p>
+<p>That afternoon I tightened CQA across the board: no perfect score without probing counterexamples, every confirmed flaw must deduct points even if non-blocking, no passing off fixtures as real end-to-end tests, and keep PRs in draft unless told otherwise.</p>
+<p>The heaviest hammer was <strong>mandatory cross-vendor cold-start review</strong>: whenever Neon finished a diff, it had to spin up a fresh <strong>GPT-6.3</strong> subagent to review it; whenever GPT-6.3 wrote code, Neon reviewed it.</p>
+<p>I test-drove the new rule on its own merge request and thought I’d struck gold. Neon self-scored 99; GPT-6.3 immediately knocked it down to <strong>61</strong> on round one, catching a dozen real gaps over 4 rounds—including the recursion trap where a reviewer subagent would spawn its own reviewer subagent forever.</p>
+<p>The next morning, I sat down just to kick off a new task, glanced at my remaining quota, and felt my stomach drop—I had barely started a handful of tasks the night before; how had so much quota vanished overnight?</p>
+<p>I opened the background sessions and found <strong>several threads still churning away after running all night</strong>. Clicking into a random bug-fix chat showed it had already ping-ponged with the cross-model reviewer for <strong>33 rounds</strong>. Pulling the full overnight log revealed something even more absurd.</p>
+<p>The good news: the old disease was <strong>completely cured</strong>. Rubber-stamped 100s from Neon dropped to zero, and cross-model checks caught real bugs in both directions (including Neon knocking a 93-point GPT diff down to 59 after spotting multi-page Word exports crushed into skinny strips).</p>
+<p>The bad news: the other end had exploded.</p>
+<p>A single night burned through a quarter of my weekly quota, and several unattended branches fell straight into a <strong>complexity spiral</strong>:</p>
+<p>One branch fixing a stray console popup started as a clean <strong>209-line</strong> patch, went back and forth for <strong>59 rounds</strong>, and swelled to <strong>13,700 lines</strong> of defensive wrappers as its score sank from 93 to 63. Another branch fixing lost drafts inflated from <strong>249 lines</strong> to <strong>17,300 lines</strong>. A third branch was already done, yet sat stuck at <strong>94/100</strong>—one point shy of 95—spinning in place for over a dozen rounds.</p>
+<p>I asked Neon to analyze that 59-round branch, and it came back with the raw conclusion below (original Chinese log):</p>
+<figure><a href="../../../images/cqa-neon-retro.webp"><img src="../../../images/cqa-neon-retro.webp" alt="Raw Neon retrospective screenshot admitting the real bug was fixed in early rounds before 60 rounds of patching bloated a few-hundred-line fix into ~4,000 lines of code and 11,000 lines of tests" width="1726" height="318" loading="lazy" decoding="async"></a><figcaption>Neon’s own unedited postmortem: the actual bug was solved in the earliest rounds before chasing 95/100 snowballed it to ~4,000 lines of code and 11,000 lines of tests (click to zoom).</figcaption></figure>
+<p>In hindsight, my own rule had locked the deadlock shut:</p>
+<p>Minor nits forced a full-tier deduction below 95, I had forgotten to put a round cap on local review loops, and every round brought in a fresh cold-start “examiner” with zero conversation history nitpicking from scratch. To climb past 95, the author AI kept layering defensive patches; the fatter the diff grew, the messier it looked to the next fresh examiner, driving the score even lower.</p>
+<p>Trying to stop bad code had bullied a clean 209-line fix into a 13,700-line mountain of patches.</p>
+<figure><img src="../../../images/cqa-gif-02-spiral.gif" alt="Complexity spiral: 59 review rounds balloon 209 lines to 13,700 lines while the score drops from 93 to 63" width="900" height="506" loading="lazy" decoding="async"><figcaption>59 review rounds: 209 lines swelled into 13,700 lines while the score fell from 93 back to 63.</figcaption></figure>
+
+<h2>03 Demoting the “examiner” to a “colleague”: four turns that broke the loop</h2>
+<p>After that overnight lesson, the AI quickly proposed a patch of its own: lower the passing bar to 90 and hardcode platform-level blocks stopping older branches from using high reasoning tiers.</p>
+<p>I rejected all of it. Just because I don’t want runaway spend in my own repo doesn’t mean software users shouldn’t pick high reasoning; old branches expire in days anyway, and hardcoding special-case guards for them only leaves zombie code behind a month later.</p>
+<p>What actually broke the deadlock were <strong>four turns</strong> after hitting that wall.</p>
+<p><strong>Turn 1: Drop the 95-point line, install a hard 3-round brake, and hand anything below 100 straight to a human.</strong></p>
+<p>Local cross-model review is now capped at <strong>3 rounds</strong>, with each subagent released immediately after its pass so context never snowballs across rounds. If 3 rounds finish without a clean 100—or if the score stalls/drops or the diff visibly bloats—stop immediately and lay every deduction out in chat. Never let two AIs wrestle a 94/100 all night when a human can make the call in ten seconds.</p>
+<p><strong>Turn 2—the real pivot: demote the cross-model reviewer from “supreme examiner” to “advisory colleague.”</strong></p>
+<p>It finally clicked why 59 rounds got progressively more distorted: a cold-start reviewer doesn’t share the hour of real user context between me and the main agent. Turning it into a veto-wielding judge that the main agent had to please for a 100 forced the author AI to pile on unnatural patches even when a suggestion missed the point.</p>
+<p>So I flipped the authority: <strong>the colleague doesn’t have to give a perfect score—in fact, it doesn’t have to score at all.</strong> Final scoring belongs to the primary reviewer who holds full context and live test evidence. The author <strong>selectively accepts</strong> colleague feedback: real issues get fixed (or honestly deducted if left unfixed); rejected suggestions get a one-line rationale, never defensive padding just to farm points.</p>
+<p><strong>Turn 3: Delete all the “FORBIDDEN / ONLY” rules and ask the colleague like an equal.</strong></p>
+<p>Halfway through editing my own <code>SKILL.md</code>, I realized I was guilty of the exact same patch-stacking—my rules file had turned into a wall of bureaucratic commands barking orders even at the colleague model.</p>
+<p>I had the AI study a few of <strong>Matt Pocock’s</strong> skills (like <code>writing-for-agents</code> and <code>codebase-design</code>) and cut all the bossy boilerplate using a delete-first mindset. When asking a colleague for review, hand over just three things: <strong>the user’s goal, a brief summary of what you built, and pointers to inspect it</strong>—then let the colleague speak in its own style.</p>
+<p>The payoff was immediate. On the very PR updating the skill itself, stripping out all the “must score / forbidden” shackles and asking GPT-6.3 as a peer skipped the scorecard theater altogether—it caught 3 genuine edge cases and even trimmed a redundant line from our template.</p>
+<p><strong>Turn 4: Add a first-principles “deletion test” before touching code.</strong></p>
+<p>Before writing the initial fix—or reacting to any review comment—ask: if I don’t make this change, does the user’s real problem remain? Would removing it make the system simpler? Is the maintenance cost proportionate to the issue?</p>
+
+<h2>04 After 24 hours live, taking subtraction all the way</h2>
+<p>Once the revised rules merged, I didn’t celebrate early—I scheduled a 24-hour retrospective check to inspect the real data.</p>
+<p>Pulling the full log the next evening finally put my mind at ease: over 40 changes merged smoothly in 24 hours, <strong>review loops dropped to zero</strong> (every single automatic pass stayed within 3 rounds; the one branch that ran a 4th round paused at round 3 to ask me first), overnight spend plunged by <strong>over 90%</strong>, and most diffs passed on the first shot.</p>
+<figure><img src="../../../images/cqa-gif-03-colleague.gif" alt="From examiner to colleague: left shows top-down veto loop hitting 59 rounds; right shows peer advice filter, 3-round mechanical brake, and 24-hour results with 0 loops and 90%+ lower spend" width="900" height="506" loading="lazy" decoding="async"><figcaption>Auto-review capped at 3 rounds. After 24 hours live: 0 infinite loops, 90%+ lower overnight spend, 40+ merged changes.</figcaption></figure>
+<p>Riding that momentum, I cut my root <code>AGENTS.md</code> by more than half and added <strong>Theo’s</strong> anti-complexity principle right before CQA pauses to report:</p>
+<blockquote><p>“I like ambitious ideas, simple systems, and software that feels good to use. Don’t preserve complexity just because it already exists. Don’t introduce a mechanism just because the architecture sounds cool.”</p></blockquote>
+<p>Right after merging that line, I started second-guessing myself: telling an AI to “reflect” against an anti-complexity quote before reporting—would that act like a presumption of guilt, training the model to grovel and recklessly delete real safety guards?</p>
+<p>Checking that morning’s real runs surprised me:</p>
+<p>On a remote log-export fix, the AI had initially engineered a <strong>6-hop pipeline (“compress on server → encode into payload → send to desktop → unzip → sanitize → recompress → repackage”)</strong>. Reading that quote made the absurdity obvious immediately, and it deleted <strong>over 600 lines</strong> in one sweep.</p>
+<p>On a Windows memory-leak fix, it stripped away four layers of band-aids while explicitly defending a 500-line OS wrapper—stating clearly that while it looked long, it actually eliminated zombie processes and must not be trimmed just for aesthetics.</p>
+<p>To be fair, both of those were genuinely bloated diffs where self-critique told the truth. Whether the same prompt triggers sycophantic nitpicking on already-clean 100-line diffs is something I haven’t seen enough samples of yet—I’m keeping an eye on it.</p>
+<p>Looking back over those four days, the biggest takeaway felt counterintuitive.</p>
+<p>At first I assumed controlling AI meant writing harder exams and denser red lines. Only after hitting a 59-round wall did it sink in: <strong>rules bloat just like code—the more you pile on, the more twisted the system gets.</strong></p>
+<p>Hold a few hard guardrails, treat different models as equal colleagues with different blind spots, and tap a light brake to hand ambiguous calls to a human—</p>
+<p>In the end, it turns out working with AI isn’t all that different from working with people.</p>
+<p>I’ve open-sourced this battle-tested CQA skill in my GitHub repository <a href="https://github.com/ZhiweiXiao98/skills"><code>ZhiweiXiao98/skills</code></a> (<a href="https://github.com/ZhiweiXiao98/skills/blob/main/skills/cqa/SKILL.md"><code>skills/cqa/SKILL.md</code></a>, right next to the <a href="https://github.com/ZhiweiXiao98/skills/blob/main/skills/feynman/SKILL.md"><code>feynman</code></a> skill). Feel free to fork it and adapt it to your own workflow.</p>
+</div>
+<p class="career-notice" role="note">Copyright Notice: This article and its visuals are original works by Zhiwei Xiao. Reproduction, republishing, or commercial use without prior permission is prohibited; sharing a direct link to this page is welcome (the accompanying GitHub skill remains open-sourced under its repository’s MIT license).</p>
+<footer class="career-links" aria-label="Related links"><a href="https://github.com/ZhiweiXiao98/skills/blob/main/skills/cqa/SKILL.md">CQA skill on GitHub ↗</a><a href="../../feynman/en/">Previous: Feynman Skill Note ←</a><a href="../../ai-bridge/en/">From Architecture to AI Agents ←</a><a href="../../../#work">Back to portfolio ←</a></footer>
+</article></main></body></html>
