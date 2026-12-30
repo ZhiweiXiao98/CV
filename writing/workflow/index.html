@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101419"><meta name="description" content="刚开始同时开十几个 AI 窗口写项目，切错窗口把指令发错仓库、互审空转一宿烧掉四分之一额度。折腾一个多月后，我把日常开发理顺成了按状态分栏、工作树隔离、跨模型复核和真环境去重验收，记录一下现在每天的真实做法。">
+<title>同时开几十个 AI 窗口写代码，怎么才能不精神错乱？｜肖志伟</title><link rel="canonical" href="https://xiaozhiwei.top/writing/workflow/">
+<link rel="alternate" hreflang="zh-CN" href="https://xiaozhiwei.top/writing/workflow/">
+<link rel="alternate" hreflang="en" href="https://xiaozhiwei.top/writing/workflow/en/">
+<link rel="alternate" hreflang="x-default" href="https://xiaozhiwei.top/writing/workflow/">
+<link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/career-story.css">
+<meta property="og:type" content="article"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="同时开几十个 AI 窗口写代码，怎么才能不精神错乱？"><meta property="og:description" content="刚开始同时开十几个 AI 窗口写项目，切错窗口把指令发错仓库、整天在聊天框间来回传话。折腾一个多月后，我把日常开发理顺成了按状态分栏、云端工作树隔离、跨模型复核和真环境去重验收。">
+<meta property="og:url" content="https://xiaozhiwei.top/writing/workflow/"><meta property="og:image" content="https://xiaozhiwei.top/images/writing-workflow.webp">
+<meta property="og:image:alt" content="俯拍暗调建筑师桌面实景：左侧杂乱堆叠着二十余张空白棉质卡片、缠绕红线、黄铜长尾夹与木质红铅笔，象征多窗口并发时的混乱过载；右侧并排放置四条哑光黑阳极氧化金属分栏槽，将米白与灰青卡片整齐归拢为四组清晰状态队列，最右端安静搁着一支黑色制图笔">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"同时开几十个 AI 窗口写代码，怎么才能不精神错乱？","description":"刚开始同时开十几个 AI 窗口写项目，切错窗口把指令发错仓库、互审空转一宿烧掉四分之一额度。折腾一个多月后，我把日常开发理顺成了按状态分栏、工作树隔离、跨模型复核和真环境去重验收，记录一下现在每天的真实做法。","inLanguage":"zh-CN","url":"https://xiaozhiwei.top/writing/workflow/","mainEntityOfPage":"https://xiaozhiwei.top/writing/workflow/","image":["https://xiaozhiwei.top/images/writing-workflow.webp"],"datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"肖志伟","url":"https://xiaozhiwei.top/"}}</script>
+<meta name="dateUpdate" content="2026-12-30">
+
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="career-page">
+<header class="career-mast"><a href="../../">← 返回首页</a><a class="career-language" href="en/" hreflang="en" lang="en">English</a></header>
+<main><article>
+<header class="career-heading"><p class="career-kicker">AI 编程 / 多会话工作流</p>
+<h1>同时开几十个 AI 窗口写代码，<br>怎么才能不精神错乱？</h1>
+<p class="career-meta"><a href="../../#about">肖志伟</a> · <time datetime="2026-12-30">2026 年 12 月 30 日</time></p></header>
+<figure class="career-cover"><img src="../../images/writing-workflow.webp" alt="俯拍暗调建筑师桌面实景：左侧杂乱堆叠着二十余张空白棉质卡片、缠绕红线、黄铜长尾夹与木质红铅笔，象征多窗口并发时的混乱过载；右侧并排放置四条哑光黑阳极氧化金属分栏槽，将米白与灰青卡片整齐归拢为四组清晰状态队列，最右端安静搁着一支黑色制图笔" width="1400" height="933" fetchpriority="high"></figure>
+<div class="career-prose">
+<p>刚开始同时开十几个 AI 窗口写项目那阵，我第一周就有点招架不住了。哪个修到一半、哪个在等我拍板、哪个昨天改完还没测，全按时间混在一列里。</p>
+<p>有一次切错窗口，直接把 A 项目的指令发进了 B 项目的仓库里，B 项目的 AI 翻了半天文件一脸懵，害得我连忙取消会话。更累的是，代码明明是 AI 写的，但我整天都在切窗口、点「允许 / 重试」、在几个聊天框之间来回复制粘贴传话。</p>
+<p>折腾了一个多月，碰了不少壁，总算慢慢磨出了一套现在每天用着还算顺手的日常流程。先放一张总览图把全貌摆出来，后面再一点点拆开聊：</p>
+<figure><a href="../../images/wf-00-workflow-overview.webp"><img src="../../images/wf-00-workflow-overview.webp" alt="一图看懂：我的 AI 开发流程" width="1800" height="1320" loading="lazy" decoding="async"></a><figcaption>一图看懂：我的 AI 开发流程（点击可查看大图）</figcaption></figure>
+
+<h2>01 先把聊天列表改成按状态分栏</h2>
+<p>聊天列表默认按最后回复时间排，窗口超过五六个就很容易乱套。新消息一进来，昨天改完还没测的任务直接沉到底下忘了；后台正在跑的窗口又老在眼前转圈，隔两分钟我就手欠点进去看一眼，什么正事都干不连贯。</p>
+<p>后来我换了个思路，不再按时间排，改成按<strong>“谁在等谁”</strong>分成四个状态栏：</p>
+<p><strong>AI 在等我（待处理）</strong>：只放刚出结果、或者中途卡住需要我拿主意的任务；</p>
+<p><strong>我在等 AI（工作中）</strong>：只要后台还在跑，就自动收出主列表，跑完或者遇上问题再弹回待处理；</p>
+<p><strong>交接区（待合并 / 待验证）</strong>：代码已经改完、提交了合并请求（PR / MR）正在等审查通过合进主分支的放「待合并」；已经合进主分支、等打包出新版本实测的放「待验证」；</p>
+<p><strong>清理区（收起 / 稍后出现）</strong>：确认完结的及时收起，暂时不处理的设为「稍后出现」，到点再浮出来。</p>
+<p>拿一条具体的任务走一遍就很直观：比如让 AI 做「支持下载文件夹」，它排查完把方案放回「待处理」，我看完拍板后它就自动收进「工作中」继续写代码、补测试；改完提了合并请求、还在等审查合进主分支时归在「待合并」；合入主分支后再挪进「待验证」等打包实测；最后确认完成就点「收起」，要是哪条眼下不想管，就设为「稍后出现」先移出视线。</p>
+<figure><a href="../../images/wf-01b-four-lanes.webp"><img src="../../images/wf-01b-four-lanes.webp" alt="按“谁在等谁”分四个状态栏：待处理、工作中、交接区与清理区流转关系" width="1800" height="750" loading="lazy" decoding="async"></a><figcaption>按“谁在等谁”分四个状态栏：待处理、工作中、交接区与清理区流转关系。</figcaption></figure>
+<p>为了管住这一堆窗口，之前我也试过 T3 Code、Orca 这类多窗口工具，功能都很强，但整体偏硬核，对我这种代码小白来说上手门槛有点高。后来我在平时参与开发的 <a href="https://jscode.bjjsxc.com.cn/"><strong>久胜 Code</strong></a> 里，把这套状态分栏一点点改成了侧栏分区，配合工作流规则让 AI 自己流转状态——接到跟进指令移进「待合并」，合完移进「待验证」，中途卡住再弹回待处理，少了不少手动拖来拖去的折腾。</p>
+<p>另外我还给不同项目配了不同底色：写软件代码的仓库用蓝色，写文章的项目用绿色。切窗口时靠颜色先区分项目，发错项目指令的情况才慢慢降下来。</p>
+<figure><img src="../../images/wf-01-sidebar-pipeline.gif" alt="邮箱式状态分箱：回复后自动归入工作中、看完及时收起、暂不处理的延后提醒、遇决策再弹回确认" width="1000" height="584" loading="lazy" decoding="async"><figcaption>01 邮箱式状态分箱：回复后自动归入「工作中」、看完及时收起、暂不处理的延后提醒、遇决策再弹回确认。</figcaption></figure>
+
+<h2>02 拆大活、用工作树隔离，再给 AI 定几条规矩</h2>
+<p>列表理顺之后，写代码时还是踩了不少坑。遇上系统级大排查，一个窗口接一个窗口串行修实在太慢，自己手动拆又老漏项；有阵子图省事让同一个模型写完顺便自审，它动不动给自己打满分，打包跑起来全是毛病。</p>
+<p>踩过这些坑以后，我现在干活主要靠下面几个习惯。</p>
+<p><strong>大排查先只看不改，把历史聊天记录和历史 MR 也一起翻出来查。</strong>以前一上来就让 AI 直接动手修，经常修到一半才发现真正的问题在别处。现在遇到大一点的排查，我会先只开一个窗口，让它先不动代码，把当前实现、历史聊天记录和历史合并记录（PR / MR）一起翻一遍。平时攒下来的聊天记录和历史 MR 其实都是很宝贵的财富——当初为什么这么改、哪块老是反复出毛病、哪些坑踩过又被忘了，翻一遍记录往往比只盯着当前代码清楚得多。</p>
+<p>比如前阵子做稳定性大排查时，我就先让它别信过期文档，直接按代码现状去查内存泄漏、磁盘写入异常、软件关不掉、卸载误删数据这类严重问题，按严重程度用大白话列成清单发我。等它交回清单，我再逐条看优先级，挑出最急的几项拆成独立任务并行推进。</p>
+<p><strong>每个任务从云端单独拉工作树（Git worktree）。</strong>我平时不在本地主代码目录里直接开发。每个新任务都直接从云代码平台（GitHub / GitLab）的最新主分支拉出一条独立分支和独立工作目录，各自改完再推回云端提 PR / MR 审查合并，合完就把本地那份临时副本删掉。同时跑十几个窗口，彼此也碰不到对方的文件，不用操心把本地目录改乱。</p>
+<figure><a href="../../images/wf-02b-git-worktree.webp"><img src="../../images/wf-02b-git-worktree.webp" alt="Git worktree 隔离示意图：直接从云端主分支拉出独立分支与独立目录，改完推回云端提 PR / MR 合并后删除本地副本" width="1800" height="825" loading="lazy" decoding="async"></a><figcaption>Git worktree 隔离：直接从云端主分支拉出独立分支与独立目录，改完推回云端提 PR / MR 合并后删除本地副本。</figcaption></figure>
+<p><strong>不同模型按擅长分工，跨模型复核我不把规矩写太死。</strong>用久了会发现不同模型擅长的事差很多：串上下文快、写主线稳的活我主要用 Gemini；抠界面细节、挑边界毛病更较真的活，我会切给 GPT；摘要、输入补全这类小活就配轻快便宜的模型，省下主力额度。</p>
+<p>之前我试过让两个模型互相打分严审，结果规矩定得太死，一晚上来回拉扯 59 轮、白烧掉四分之一周额度（完整踩坑记录写在<a href="../cqa/">上一篇复盘</a>里）。后来我把“禁止 xxx / 必须打分”这类命令腔全删了，找另一个模型复核时只给三样东西：<strong>用户需求、改动摘要、相关文件路径</strong>，不强求它打分，让它重点指出真会出问题的边界。</p>
+<p><strong>反复敲的要求写进规则文件，定好 3 轮上限。</strong>我把平时总要重复交代的事直接写进了仓库的规则文件：动手前先查有没有重复的在途任务；碰到产品取舍（比如“下载文件夹”在桌面端和手机端怎么选）先用大白话把 A / B 选项和利弊摊开，等我选完方向再接着跑本地测试和跨模型复核；<strong>同一个问题连改 3 轮还过不了，就停下来叫我介入</strong>，免得通宵反复叠补丁。</p>
+<figure><img src="../../images/wf-04-choice-and-babysit.gif" alt="拿不准的取舍用大白话摆出选项，确认方案后按规则跟进测试与复核，超限时停下等待介入" width="1000" height="584" loading="lazy" decoding="async"><figcaption>02 拿不准的取舍用大白话摆出选项，确认方案后按规则跟进测试与复核，超限时停下等待介入。</figcaption></figure>
+<p>另外，窗口切多了，每天反复敲“补齐测试”“按规则推进到合并”也挺耗精力的。我在输入框里配了个类似 Codex 提示补全的轻量建议功能，每轮结束结合上下文和我平时的回复习惯，在空框里浮出一行灰字建议，觉得合适按一下回车就能填进草稿发出，相当省心。</p>
+
+<h2>03 写快了之后，怎么应付堆成山的待验收</h2>
+<p>并行写代码跑起来以后，很快冒出个新麻烦：合进去几十笔改动全堆在「待验证」里，靠我自己一个个点开软件复测，测到半夜都测不完；偷懒不测，发出去又容易给用户埋雷。</p>
+<p>后来每次打包出新版本，我都会单开一个「主验收窗口」帮我把待验任务过一遍。</p>
+<p>发版前先把不用测的剔出去：纯改文档、改规则文件的直接收起；同一个模块连着改了三四次，只验最新那一版，前面几个旧窗口直接标成已覆盖。光这一步，验收量就能少掉将近一半。</p>
+<p>剩下真要测的，我只认两件事：改了界面的，不看单元测试绿没绿，让 AI 开真浏览器点一遍、把录屏发给我看，我亲自看过没问题才算真的验收通过；改了性能、滚动或者数据读写的，拿真实的历史数据跑，不让它自己编几条假数据交差。真测出问题，验收窗口直接把复现步骤和实测结果转回当初修这块的原窗口去改，省得我自己在几个窗口之间来回复制粘贴。</p>
+<figure><a href="../../images/wf-06b-verify-triage.webp"><img src="../../images/wf-06b-verify-triage.webp" alt="主验收三步清库存：筛重减负、分类实测、通过发版或退回原窗口返修" width="1800" height="720" loading="lazy" decoding="async"></a><figcaption>主验收三步清库存：筛重减负、分类实测、通过发版或退回原窗口返修。</figcaption></figure>
+<p>前两天刚好碰上一次真事。有条修「聊天记录滚动时文字延迟」的任务合进去打成了新包，验收窗口拿新包灌了 60 轮真实长记录上下快翻，主体看着全过了，又多测了一个操作——往回滚完立刻把窗口缩窄，阅读位置还是会突然跳一下。</p>
+<p>验收窗口把现象和两个处理方案摆到我面前，我选了打回返修，它直接把复现步骤转给原开发窗口继续改、重新复测，确认没问题之后，这一轮才发版。</p>
+<figure><img src="../../images/wf-05-vericloo-rework.gif" alt="实测揪出缩窄窗口跳动缺陷，选择打回后把复现条件转回原窗口返修对照" width="1000" height="584" loading="lazy" decoding="async"><figcaption>03 实测揪出缩窄窗口跳动缺陷，选择打回后把复现条件转回原窗口返修对照。</figcaption></figure>
+
+<p>最近每天写代码大概就是这么个节奏，很多细节也还在边用边调。</p>
+<p>前面提到的白话讲解和复核规则，照旧开源放在 GitHub 仓库 <a href="https://github.com/ZhiweiXiao98/skills"><code>ZhiweiXiao98/skills</code></a> 里；久胜 Code 这几天也刚开放了免费公测，有兴趣可以直接在<a href="https://jscode.bjjsxc.com.cn/">官网</a>试试。</p>
+<p>也欢迎通过页面底部的渠道聊聊，你平时是怎么在不精神错乱的情况下同时控制几十甚至上百个 Agent 工作的，我也好向大家学习一下。</p>
+</div>
+<p class="career-notice" role="note">版权声明：本文文字与配图为原创内容，未经作者书面授权禁止转载、搬运或用于任何商业用途，欢迎直接分享本页链接（配套 GitHub 技能代码按仓库 MIT 协议开源）。</p>
+<footer class="career-links" aria-label="相关链接"><a href="https://jscode.bjjsxc.com.cn/">久胜 Code 公测官网 ↗</a><a href="https://github.com/ZhiweiXiao98/skills">开源技能仓库（GitHub）↗</a><a href="../cqa/">上一篇：59 轮 AI 互审复盘 ←</a><a href="../../#work">回到作品集 ←</a></footer>
+</article></main></body></html>
