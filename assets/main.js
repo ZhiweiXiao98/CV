@@ -146,6 +146,32 @@ document.addEventListener('pointerover',e=>{if(cursorSeen)cursorState(e.target)}
 addEventListener('scroll',()=>{if(cursorSeen)cursorState(document.elementFromPoint(cursorX,cursorY))},{passive:true});
 new MutationObserver(()=>{cursorHost();if(cursorSeen)cursorState(document.elementFromPoint(cursorX,cursorY));}).observe(dialog,{attributes:true,attributeFilter:['open']});
 
+// Writing carousel: tactile slide track with quick-index tabs, swipe, keyboard, and polite auto-advance.
+const writingCarousel=document.querySelector('[data-writing-carousel]');
+if(writingCarousel){
+ const wTrack=writingCarousel.querySelector('[data-writing-track]'),wSlides=[...wTrack.querySelectorAll('.career-entry-card')],wTabs=[...writingCarousel.querySelectorAll('[data-writing-go]')],wPrev=writingCarousel.querySelector('[data-writing-prev]'),wNext=writingCarousel.querySelector('[data-writing-next]'),wCount=writingCarousel.querySelector('[data-writing-current]');
+ let wIndex=0,wTimer=0,wPaused=false,wInView=false,wTouchX=0,wTouchY=0;
+ const wStop=()=>{clearTimeout(wTimer);wTimer=0;writingCarousel.dataset.autoplay='paused';};
+ const wRestartAnim=()=>{const bar=wTabs[wIndex]&&wTabs[wIndex].querySelector('i');if(!bar)return;bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';};
+ const wSchedule=()=>{wStop();if(wPaused||!wInView||document.hidden||reduced.matches||wSlides.length<2)return;writingCarousel.dataset.autoplay='running';wRestartAnim();wTimer=setTimeout(()=>wGo(wIndex+1),6500);};
+ function wGo(next){const n=wSlides.length;wIndex=((next%n)+n)%n;wTrack.style.transform=`translate3d(${-wIndex*100}%,0,0)`;wSlides.forEach((s,i)=>{s.inert=i!==wIndex;s.setAttribute('aria-hidden',String(i!==wIndex));});wTabs.forEach((b,i)=>b.setAttribute('aria-current',String(i===wIndex)));if(wCount)wCount.textContent=('0'+(wIndex+1)).slice(-2);wSchedule();}
+ wPrev&&wPrev.addEventListener('click',()=>wGo(wIndex-1));
+ wNext&&wNext.addEventListener('click',()=>wGo(wIndex+1));
+ wTabs.forEach((b,i)=>b.addEventListener('click',()=>wGo(i)));
+ const wTabsNav=writingCarousel.querySelector('.career-carousel-tabs');
+ wTabsNav&&wTabsNav.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=wSlides.length,target=e.key==='Home'?0:e.key==='End'?n-1:(wIndex+(e.key==='ArrowRight'?1:n-1))%n;wGo(target);wTabs[target].focus({preventScroll:true});});
+ writingCarousel.addEventListener('mouseenter',()=>{wPaused=true;wStop();});
+ writingCarousel.addEventListener('mouseleave',()=>{wPaused=false;wSchedule();});
+ writingCarousel.addEventListener('focusin',()=>{wPaused=true;wStop();});
+ writingCarousel.addEventListener('focusout',e=>{if(!writingCarousel.contains(e.relatedTarget)){wPaused=false;wSchedule();}});
+ wTrack.addEventListener('touchstart',e=>{wTouchX=e.changedTouches[0].clientX;wTouchY=e.changedTouches[0].clientY;wPaused=true;wStop();},{passive:true});
+ wTrack.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-wTouchX,dy=e.changedTouches[0].clientY-wTouchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)wGo(wIndex+(dx<0?1:-1));wPaused=false;wSchedule();},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)wStop();else wSchedule();});
+ listen(reduced,wSchedule);
+ if('IntersectionObserver' in window){new IntersectionObserver(entries=>{wInView=entries[0].isIntersecting;if(wInView)wSchedule();else wStop();},{threshold:.25}).observe(writingCarousel);}else{wInView=true;}
+ wGo(0);
+}
+
 addEventListener('scroll',requestPaint,{passive:true});addEventListener('resize',()=>{requestPaint();fitFrame()});[reduced,narrow,short,mobileMotion].forEach(m=>listen(m,()=>{settle();requestPaint()}));addEventListener('pageshow',requestPaint);paint();fitFrame();
 if(window.siteHealth)window.siteHealth.main='ready';
 })();
