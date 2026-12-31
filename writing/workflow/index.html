@@ -41,7 +41,7 @@
 <p><strong>清理区（收起 / 稍后出现）</strong>：确认完结的及时收起，暂时不处理的设为「稍后出现」，到点再浮出来。</p>
 <p>拿一条具体的任务走一遍就很直观：比如让 AI 做「支持下载文件夹」，它排查完把方案放回「待处理」，我看完拍板后它就自动收进「工作中」继续写代码、补测试；改完提了合并请求、还在等审查合进主分支时归在「待合并」；合入主分支后再挪进「待验证」等打包实测；最后确认完成就点「收起」，要是哪条眼下不想管，就设为「稍后出现」先移出视线。</p>
 <figure><a href="../../images/wf-01b-four-lanes.webp"><img src="../../images/wf-01b-four-lanes.webp" alt="按“谁在等谁”分四个状态栏：待处理、工作中、交接区与清理区流转关系" width="1800" height="750" loading="lazy" decoding="async"></a><figcaption>按“谁在等谁”分四个状态栏：待处理、工作中、交接区与清理区流转关系。</figcaption></figure>
-<p>为了管住这一堆窗口，之前我也试过 T3 Code、Orca 这类多窗口工具，功能都很强，但整体偏硬核，对我这种代码小白来说上手门槛有点高。后来我在平时参与开发的 <a href="https://jscode.bjjsxc.com.cn/"><strong>久胜 Code</strong></a> 里，把这套状态分栏一点点改成了侧栏分区，配合工作流规则让 AI 自己流转状态——接到跟进指令移进「待合并」，合完移进「待验证」，中途卡住再弹回待处理，少了不少手动拖来拖去的折腾。</p>
+<p>为了管住这一堆窗口，之前我也试过 T3 Code、Orca 这类多窗口工具，功能都很强，但整体偏硬核，对我这种代码小白来说上手门槛有点高。后来我在平时参与开发的 <a href="https://jscode.bjjsxc.com.cn/?utm_source=xiaozhiwei_site&amp;utm_medium=article&amp;utm_campaign=workflow_202612&amp;utm_content=p013"><strong>久胜 Code</strong></a> 里，把这套状态分栏一点点改成了侧栏分区，配合工作流规则让 AI 自己流转状态——接到跟进指令移进「待合并」，合完移进「待验证」，中途卡住再弹回待处理，少了不少手动拖来拖去的折腾。</p>
 <p>另外我还给不同项目配了不同底色：写软件代码的仓库用蓝色，写文章的项目用绿色。切窗口时靠颜色先区分项目，发错项目指令的情况才慢慢降下来。</p>
 <figure><img src="../../images/wf-01-sidebar-pipeline.gif" alt="邮箱式状态分箱：回复后自动归入工作中、看完及时收起、暂不处理的延后提醒、遇决策再弹回确认" width="1000" height="584" loading="lazy" decoding="async"><figcaption>01 邮箱式状态分箱：回复后自动归入「工作中」、看完及时收起、暂不处理的延后提醒、遇决策再弹回确认。</figcaption></figure>
 
@@ -69,9 +69,9 @@
 <figure><img src="../../images/wf-05-vericloo-rework.gif" alt="实测揪出缩窄窗口跳动缺陷，选择打回后把复现条件转回原窗口返修对照" width="1000" height="584" loading="lazy" decoding="async"><figcaption>03 实测揪出缩窄窗口跳动缺陷，选择打回后把复现条件转回原窗口返修对照。</figcaption></figure>
 
 <p>最近每天写代码大概就是这么个节奏，很多细节也还在边用边调。</p>
-<p>前面提到的白话讲解和复核规则，照旧开源放在 GitHub 仓库 <a href="https://github.com/ZhiweiXiao98/skills"><code>ZhiweiXiao98/skills</code></a> 里；久胜 Code 这几天也刚开放了免费公测，有兴趣可以直接在<a href="https://jscode.bjjsxc.com.cn/">官网</a>试试。</p>
+<p>前面提到的白话讲解和复核规则，照旧开源放在 GitHub 仓库 <a href="https://github.com/ZhiweiXiao98/skills"><code>ZhiweiXiao98/skills</code></a> 里；久胜 Code 这几天也刚开放了免费公测，有兴趣可以直接在<a href="https://jscode.bjjsxc.com.cn/?utm_source=xiaozhiwei_site&amp;utm_medium=article&amp;utm_campaign=workflow_202612&amp;utm_content=p013">官网</a>试试。</p>
 <p>也欢迎通过页面底部的渠道聊聊，你平时是怎么在不精神错乱的情况下同时控制几十甚至上百个 Agent 工作的，我也好向大家学习一下。</p>
 </div>
 <p class="career-notice" role="note">版权声明：本文文字与配图为原创内容，未经作者书面授权禁止转载、搬运或用于任何商业用途，欢迎直接分享本页链接（配套 GitHub 技能代码按仓库 MIT 协议开源）。</p>
-<footer class="career-links" aria-label="相关链接"><a href="https://jscode.bjjsxc.com.cn/">久胜 Code 公测官网 ↗</a><a href="https://github.com/ZhiweiXiao98/skills">开源技能仓库（GitHub）↗</a><a href="../cqa/">上一篇：59 轮 AI 互审复盘 ←</a><a href="../../#work">回到作品集 ←</a></footer>
+<footer class="career-links" aria-label="相关链接"><a href="https://jscode.bjjsxc.com.cn/?utm_source=xiaozhiwei_site&amp;utm_medium=article&amp;utm_campaign=workflow_202612&amp;utm_content=p013">久胜 Code 公测官网 ↗</a><a href="https://github.com/ZhiweiXiao98/skills">开源技能仓库（GitHub）↗</a><a href="../cqa/">上一篇：59 轮 AI 互审复盘 ←</a><a href="../../#work">回到作品集 ←</a></footer>
 </article></main></body></html>
